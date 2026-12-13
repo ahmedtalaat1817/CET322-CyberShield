@@ -1,0 +1,80 @@
+{
+  "stage": "after-postgres-restart",
+  "stored_rows": 12,
+  "browser_attempts_verified": 7,
+  "api_retrieval_verified": true,
+  "rows": [
+    {
+      "id": "0f082f18-b051-4b59-bffc-d5d76f02a307",
+      "score": 5,
+      "total": 5,
+      "created_at": "2026-12-13T17:52:08.067094+02:00"
+    },
+    {
+      "id": "191ff897-01b0-4590-a395-24d06267e06c",
+      "score": 0,
+      "total": 5,
+      "created_at": "2026-12-13T17:53:45.676145+02:00"
+    },
+    {
+      "id": "2eced7bc-0df7-47c6-b35f-fd1bf93abcc8",
+      "score": 0,
+      "total": 5,
+      "created_at": "2026-12-13T17:52:08.238439+02:00"
+    },
+    {
+      "id": "39e6e8eb-948c-4423-be01-bd9de9f01e3a",
+      "score": 5,
+      "total": 5,
+      "created_at": "2026-12-13T17:52:07.771590+02:00"
+    },
+    {
+      "id": "42e381b3-7480-4820-9de0-237749946045",
+      "score": 0,
+      "total": 5,
+      "created_at": "2026-12-13T17:53:40.032620+02:00"
+    },
+    {
+      "id": "5b8d0166-d26f-4589-b27e-17ba60ae6522",
+      "score": 3,
+      "total": 5,
+      "created_at": "2026-12-13T17:53:41.915396+02:00"
+    },
+    {
+      "id": "a992df80-88d2-4a37-83f2-931ee771337d",
+      "score": 0,
+      "total": 5,
+      "created_at": "2026-12-13T17:52:08.127073+02:00"
+    },
+    {
+      "id": "b58ae441-4109-433b-a525-2fbf1e7e661e",
+      "score": 5,
+      "total": 5,
+      "created_at": "2026-12-13T17:53:38.180764+02:00"
+    },
+    {
+      "id": "b6081ed2-156b-4010-9d0a-668f91a4fc44",
+      "score": 3,
+      "total": 5,
+      "created_at": "2026-12-13T17:52:08.182253+02:00"
+    },
+    {
+      "id": "c993b920-96b3-48d9-b5fb-981c8312a1ad",
+      "score": 5,
+      "total": 5,
+      "created_at": "2026-12-13T17:53:49.530797+02:00"
+    },
+    {
+      "id": "e2fa86d7-72a3-465e-82e9-c6de1d8b2230",
+      "score": 2,
+      "total": 5,
+      "created_at": "2026-12-13T17:53:45.155475+02:00"
+    },
+    {
+      "id": "e9dc039e-1a26-4d7a-9abd-f139f787a540",
+      "score": 4,
+      "total": 5,
+      "created_at": "2026-12-13T17:53:43.784894+02:00"
+    }
+  ]
+}

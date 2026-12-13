@@ -1,0 +1,79 @@
+SELECT version();
+                                 version                                  
+--------------------------------------------------------------------------
+ PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit
+(1 row)
+
+SELECT current_database() AS database, current_user AS app_role, current_timestamp AS captured_at;
+  database   |    app_role     |          captured_at          
+-------------+-----------------+-------------------------------
+ cybershield | cybershield_app | 2026-12-13 17:55:59.746715+02
+(1 row)
+
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'public' AND table_name = 'quiz_results'
+ORDER BY ordinal_position;
+ column_name |        data_type         | is_nullable 
+-------------+--------------------------+-------------
+ id          | uuid                     | NO
+ score       | smallint                 | NO
+ total       | smallint                 | NO
+ created_at  | timestamp with time zone | NO
+(4 rows)
+
+SELECT conname, pg_get_constraintdef(oid) AS definition
+FROM pg_constraint
+WHERE conrelid = 'public.quiz_results'::regclass
+ORDER BY conname;
+         conname          |                 definition                  
+--------------------------+---------------------------------------------
+ quiz_results_check       | CHECK (((score >= 0) AND (score <= total)))
+ quiz_results_pkey        | PRIMARY KEY (id)
+ quiz_results_total_check | CHECK ((total > 0))
+(3 rows)
+
+SELECT id, score, total, created_at
+FROM public.quiz_results
+ORDER BY created_at DESC
+LIMIT 12;
+                  id                  | score | total |          created_at           
+--------------------------------------+-------+-------+-------------------------------
+ e5dfbf59-9e1b-419b-9c1b-8d5f8a8ad731 |     0 |     5 | 2026-12-13 17:55:58.641512+02
+ 158f62dd-c8af-4c28-8941-9e375af2c200 |     3 |     5 | 2026-12-13 17:55:58.586623+02
+ c374d45f-680e-4076-b5da-d4822539183a |     0 |     5 | 2026-12-13 17:55:58.532143+02
+ 5b2b53a3-aa0e-4ab9-9fd8-21522eec26a6 |     5 |     5 | 2026-12-13 17:55:58.481668+02
+ ea40a37f-d73d-4d98-8973-90b50593e778 |     5 |     5 | 2026-12-13 17:55:58.306435+02
+ c993b920-96b3-48d9-b5fb-981c8312a1ad |     5 |     5 | 2026-12-13 17:53:49.530797+02
+ 191ff897-01b0-4590-a395-24d06267e06c |     0 |     5 | 2026-12-13 17:53:45.676145+02
+ e2fa86d7-72a3-465e-82e9-c6de1d8b2230 |     2 |     5 | 2026-12-13 17:53:45.155475+02
+ e9dc039e-1a26-4d7a-9abd-f139f787a540 |     4 |     5 | 2026-12-13 17:53:43.784894+02
+ 5b8d0166-d26f-4589-b27e-17ba60ae6522 |     3 |     5 | 2026-12-13 17:53:41.915396+02
+ 42e381b3-7480-4820-9de0-237749946045 |     0 |     5 | 2026-12-13 17:53:40.03262+02
+ b58ae441-4109-433b-a525-2fbf1e7e661e |     5 |     5 | 2026-12-13 17:53:38.180764+02
+(12 rows)
+
+SELECT count(*) AS saved_attempts, count(DISTINCT id) AS independent_references
+FROM public.quiz_results;
+ saved_attempts | independent_references 
+----------------+------------------------
+             17 |                     17
+(1 row)
+
+SELECT has_table_privilege(current_user, 'public.quiz_results', 'SELECT') AS can_select,
+       has_table_privilege(current_user, 'public.quiz_results', 'INSERT') AS can_insert,
+       has_table_privilege(current_user, 'public.quiz_results', 'UPDATE') AS can_update,
+       has_table_privilege(current_user, 'public.quiz_results', 'DELETE') AS can_delete,
+       has_schema_privilege(current_user, 'public', 'CREATE') AS can_create_tables;
+ can_select | can_insert | can_update | can_delete | can_create_tables 
+------------+------------+------------+------------+-------------------
+ t          | t          | f          | f          | f
+(1 row)
+
+SELECT rolsuper, rolcreatedb, rolcreaterole
+FROM pg_roles WHERE rolname = current_user;
+ rolsuper | rolcreatedb | rolcreaterole 
+----------+-------------+---------------
+ f        | f           | f
+(1 row)
+

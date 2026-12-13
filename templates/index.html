@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberShield | Security Awareness Exam</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="shield-icon" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="lock-icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="clock-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="user-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+    <symbol id="repeat-icon" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></symbol>
+  </defs></svg>
+  <header><div class="brand"><span class="brand-icon"><svg class="icon"><use href="#shield-icon"/></svg></span>Cyber<span>Shield</span></div><span class="badge"><span class="dot"></span> SECURITY AWARENESS</span></header>
+  <main>
+    <section id="start-screen" class="screen start-layout" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="eyebrow"><span class="tiny-line"></span> AWARENESS IS YOUR ARMOR</p>
+        <h1 id="hero-title">Think sharper.<br>Browse safer.<br><span>Stay shielded.</span></h1>
+        <p class="intro-copy">Every click is a choice. Test your everyday security instincts with five real-world scenarios.</p>
+        <div class="shield-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield-core"><svg><use href="#shield-icon"/></svg></div><span class="art-label">HUMAN AWARENESS. DIGITAL DEFENSE.</span></div>
+      </div>
+      <div class="panel start-card">
+        <span class="card-symbol"><svg class="icon"><use href="#shield-icon"/></svg></span>
+        <p class="eyebrow">YOUR SECURITY CHECK STARTS HERE</p>
+        <h2>Ready to test<br>your instincts?</h2>
+        <p class="muted">A quick challenge. A more confident you.</p>
+        <div class="exam-facts"><div><svg class="icon"><use href="#shield-icon"/></svg><span><strong>5 questions</strong><small>One at a time</small></span></div><div><svg class="icon"><use href="#clock-icon"/></svg><span><strong>2 minutes</strong><small>Make every second count</small></span></div></div>
+        <form id="start-form">
+          <label for="user-name">Your name</label>
+          <div class="name-field"><svg class="icon"><use href="#user-icon"/></svg><input id="user-name" name="display-name" required maxlength="60" autocomplete="off" placeholder="Enter your name" aria-describedby="name-help start-status"></div>
+          <p id="name-help" class="field-help">Your name stays in this page only. Use a nickname if you prefer.</p>
+          <p id="start-status" class="status" role="status" aria-live="polite">Loading questions…</p>
+          <button id="start" type="submit" disabled>Start Exam <svg class="icon"><use href="#arrow-icon"/></svg></button>
+        </form>
+        <p class="card-footnote"><svg class="icon"><use href="#lock-icon"/></svg>No account needed. Just your security instincts.</p>
+      </div>
+    </section>
+
+    <section id="exam-screen" class="screen exam-layout" hidden aria-labelledby="exam-title">
+      <div class="exam-heading"><div><p class="eyebrow">STAY FOCUSED. STAY SECURE.</p><h2 id="exam-title" tabindex="-1">The awareness check.</h2></div><div id="timer" class="timer" role="timer" aria-label="Time remaining: 2 minutes"><svg class="icon"><use href="#clock-icon"/></svg><div><small>TIME REMAINING</small><span id="timer-value">02:00</span></div></div></div>
+      <div class="panel exam-card">
+        <div class="progress-labels"><span id="progress" aria-live="polite">Question 1 of 5</span><span id="answered">0 of 5 answered</span></div>
+        <progress id="progress-bar" max="5" value="0" aria-label="Questions answered"></progress>
+        <p id="time-warning" class="time-warning" role="status" aria-live="polite"></p>
+        <form id="quiz-form">
+          <div id="questions"></div>
+          <div class="navigation"><button id="previous" class="button-secondary" type="button" disabled><svg class="icon arrow-back"><use href="#arrow-icon"/></svg>Previous</button><button id="next" type="button" disabled>Next Question <svg class="icon"><use href="#arrow-icon"/></svg></button><button id="submit" type="submit" hidden disabled>Finish Exam <svg class="icon"><use href="#shield-icon"/></svg></button></div>
+          <p class="card-footnote"><svg class="icon"><use href="#lock-icon"/></svg>Your answers stay selected when you go back.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen result-layout" hidden aria-labelledby="result-title">
+      <div class="panel result-card">
+        <span class="card-symbol result-symbol"><svg class="icon"><use href="#shield-icon"/></svg></span>
+        <p class="eyebrow result-eyebrow">YOUR AWARENESS CHECK</p>
+        <h2 id="result-title" tabindex="-1">Exam Completed</h2>
+        <p class="result-greeting">Here's your summary, <strong id="result-name"></strong>.</p>
+        <p id="completion-reason" class="muted"></p>
+        <p id="result-status" class="status" role="status" aria-live="polite">Processing your result…</p>
+        <div id="result-details" hidden>
+          <div id="result-mode" class="result-mode"></div>
+          <div class="score-ring" role="img" aria-label="Score visualization"><svg viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="score-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#54e4e0"/><stop offset="100%" stop-color="#40d6a4"/></linearGradient></defs><circle class="ring-track" cx="90" cy="90" r="76"/><circle id="ring-value" class="ring-value" cx="90" cy="90" r="76" stroke-dasharray="0 478"/></svg><div class="ring-label"><strong id="percentage">0%</strong><span id="ring-caption">YOUR SCORE</span></div></div>
+          <div class="score-summary"><span id="score-label">Your score</span><strong id="score">0 / 5</strong></div>
+          <p id="result-note" class="result-note"></p>
+        </div>
+        <button id="retry" type="button" disabled><svg class="icon"><use href="#repeat-icon"/></svg>Try Again</button>
+        <p class="card-footnote">Small habits. Stronger defenses.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>CyberShield <span class="footer-divider">/</span> CET322 Cloud Computing</span><span><svg class="icon"><use href="#lock-icon"/></svg>Security starts with awareness</span></footer>
+</body>
+</html>
