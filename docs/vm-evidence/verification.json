@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-15T23:54:35+02:00",
+  "cluster_unit": "postgresql@18-main",
+  "before_count": 6,
+  "app_restart_to_http_ready_seconds": 0.251,
+  "after_app_count": 6,
+  "postgres_restart_to_http_ready_seconds": 2.35,
+  "after_postgres_count": 6,
+  "retrieved_saved_references": 6,
+  "nginx_status_while_app_stopped": 502,
+  "app_start_to_http_ready_seconds": 0.233,
+  "idle_sample_delay_seconds": 10,
+  "units": {
+    "cybershield": {
+      "MainPID": "15434",
+      "NRestarts": "0",
+      "MemoryCurrent": "30916608",
+      "ActiveState": "active"
+    },
+    "nginx": {
+      "MainPID": "1689",
+      "NRestarts": "0",
+      "MemoryCurrent": "6066176",
+      "ActiveState": "active"
+    },
+    "postgresql@18-main": {
+      "MainPID": "15385",
+      "NRestarts": "0",
+      "MemoryCurrent": "26562560",
+      "ActiveState": "active"
+    }
+  },
+  "vm_memory_mib": "total        used        free      shared  buff/cache   available\nMem:            7889        1564        3853          47        2798        6324\nSwap:           3866           0        3866",
+  "root_disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        30G   15G   14G  52% /",
+  "checkout_disk": "51M\t/home/a14/CET322-CyberShield",
+  "postgres_data_disk": "63M\t/var/lib/postgresql/18/main",
+  "all_prior_rows_unchanged": true
+}

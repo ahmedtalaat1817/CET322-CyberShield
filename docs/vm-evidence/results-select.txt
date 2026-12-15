@@ -1,0 +1,10 @@
+Actual PostgreSQL query:
+SELECT id, score, total, created_at FROM quiz_results ORDER BY created_at, id;
+
+id | score | total | created_at
+ce0c10bd-ff22-4197-85a4-a973fce101ea | 5 | 5 | 2026-12-15 23:49:52.618955+02:00
+462067ee-9b53-449e-b4e9-a5b25d4893ff | 5 | 5 | 2026-12-15 23:49:52.689535+02:00
+ac984541-fa6a-468b-a3a8-c443b972c4fa | 0 | 5 | 2026-12-15 23:49:52.711211+02:00
+5221f8df-e891-4c78-8f05-d4c68b450c35 | 3 | 5 | 2026-12-15 23:49:52.732879+02:00
+9d03274d-64d0-4655-aa53-9f18caafd7e9 | 0 | 5 | 2026-12-15 23:49:52.759773+02:00
+d4393a62-e2f7-4ae8-adb6-240d9e493d3e | 5 | 5 | 2026-12-15 23:51:09.431682+02:00

@@ -40,3 +40,9 @@ PostgreSQL numbered data files manually or treat them as disposable cache.
 The pre-cleanup full backup and new cleanup test evidence are under
 `.local/postgresql/cleanup-backups/cleanup-20261213-v1/`. That private local folder
 is excluded from Git. The backup includes local secrets and must stay private.
+
+## Ubuntu VM deployment
+
+- [VM handover and actual verification](VM_HANDOVER_AR.md)
+- [VM deployment instructions](../deploy/vm/README.md)
+- [VM evidence](vm-evidence/verification.json)

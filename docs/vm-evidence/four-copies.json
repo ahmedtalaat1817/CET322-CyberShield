@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-12-16T00:09:56+02:00",
+  "method": "Four additional temporary processes in one existing VM, same code/venv/database; not four VMs.",
+  "ports": [
+    5101,
+    5102,
+    5103,
+    5104
+  ],
+  "approved_service_before": {
+    "MainPID": "15434",
+    "NRestarts": "0",
+    "ActiveState": "active"
+  },
+  "row_count_before": 6,
+  "additional_instances": 4,
+  "peak_total_app_instances": 5,
+  "existing_service_http_checks": 27,
+  "existing_service_http_failures": 0,
+  "all_four_ready_seconds": 0.739,
+  "instances": [
+    {
+      "port": 5101,
+      "pid": 17492,
+      "start_to_ready_seconds": 0.604,
+      "rss_kib_after_10_seconds": 51288
+    },
+    {
+      "port": 5102,
+      "pid": 17493,
+      "start_to_ready_seconds": 0.631,
+      "rss_kib_after_10_seconds": 51284
+    },
+    {
+      "port": 5103,
+      "pid": 17494,
+      "start_to_ready_seconds": 0.654,
+      "rss_kib_after_10_seconds": 51276
+    },
+    {
+      "port": 5104,
+      "pid": 17495,
+      "start_to_ready_seconds": 0.675,
+      "rss_kib_after_10_seconds": 51264
+    }
+  ],
+  "total_temporary_process_rss_kib": 205112,
+  "rss_caveat": "RSS per process includes shared pages; not equal to unique physical memory or systemd MemoryCurrent.",
+  "effort": {
+    "manual_invocations_after_preparation": 1,
+    "temporary_process_launch_operations": 4,
+    "port_overrides": 4,
+    "extra_checkouts": 0,
+    "extra_virtualenvs": 0,
+    "extra_databases": 0,
+    "extra_nginx_or_systemd_configs": 0,
+    "persistent_services_created": 0
+  },
+  "cleanup_seconds": 0.007,
+  "temporary_processes_stopped": true,
+  "approved_service_after": {
+    "MainPID": "15434",
+    "NRestarts": "0",
+    "ActiveState": "active"
+  },
+  "approved_service_pid_unchanged": true,
+  "all_existing_rows_unchanged": true,
+  "final_existing_service_ready": true,
+  "temporary_ports_closed": true,
+  "total_measurement_seconds": 11.221
+}
