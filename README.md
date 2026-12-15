@@ -120,7 +120,16 @@ test. The same 12 rows survived both Flask and PostgreSQL restarts unchanged;
 7 browser-created attempts matched direct SELECT and API retrieval. A final test
 rerun added 5 more valid synthetic rows (17 total at handover).
 
-Await Ahmed and the Project Manager's approval before Docker. No Docker,
-Kubernetes, VM/hybrid implementation, push, publication or invitations were done.
-The local portable setup is not evidence of those deployment rubric items.
+The section above records the historical Windows application baseline; it is
+not deployment evidence. This docker branch now implements the separate Ubuntu
+Docker stage described below. Kubernetes and Hybrid remain outside this stage.
 
+
+## Docker deployment on Ubuntu
+
+This branch runs the same approved app in Docker at http://192.168.18.130:8080/.
+The existing VM service at http://192.168.18.130/ remains separate.
+See [Docker instructions](deploy/docker/README.md), the
+[Arabic Docker handover](docs/DOCKER_HANDOVER_AR.md) and
+[final actual evidence](docs/docker-evidence/final/verification.json).
+No Docker-stage commit or push has been performed; approval is required.

@@ -1,0 +1,61 @@
+date --iso-8601=seconds
+hostname
+docker compose ps -q app
+docker compose ps -q db
+docker inspect 66e7ab3b21e23caee8ee5aadef0c6a4f52c794d320927187c76efb4daa335350
+docker inspect 4e6001076c89c927fa2db0e5a92eee65dfd7c804d72f81a322677c93e2e28e7c
+docker network inspect cybershield_docker_net
+docker compose exec -T app python /app/container_entrypoint.py python -
+docker compose exec -T app python /app/container_entrypoint.py python -
+docker compose exec -T app python /app/container_entrypoint.py python -
+docker compose exec -T app python /app/container_entrypoint.py python -
+docker compose restart app db
+docker compose exec -T app python /app/container_entrypoint.py python -
+docker compose ps -q app
+docker compose ps -q db
+docker inspect 4e6001076c89c927fa2db0e5a92eee65dfd7c804d72f81a322677c93e2e28e7c
+docker compose stop app
+docker compose start app
+docker stats --no-stream --format {{json .}} 66e7ab3b21e23caee8ee5aadef0c6a4f52c794d320927187c76efb4daa335350 4e6001076c89c927fa2db0e5a92eee65dfd7c804d72f81a322677c93e2e28e7c
+docker image inspect cybershield-app:docker-stage2
+docker image inspect postgres:18.7-bookworm
+docker compose exec -T db du -sk /var/lib/postgresql
+free -m
+df -h /
+docker system df
+docker compose --profile scale up -d --no-deps --scale copy=4 copy
+docker compose --profile scale ps -q copy
+docker inspect caaff8eb40fea0567313122f37f8bd42a9f3bf4d3833661d8f7fd011ac556eaa
+docker inspect ac1c9b5bbdad7b16fa6d0eec7dbc2875c9dc93a13747118e0087a32d1c8335fa
+docker inspect 061d2258a20aeedfc1053585673e64cd15877607958d0571ba851764267f869a
+docker inspect 9bee6e7ca306101f239b3d38982c7b6a73acd56aaaf1ed78e9dd6bc212fadf1e
+docker stats --no-stream --format {{json .}} caaff8eb40fea0567313122f37f8bd42a9f3bf4d3833661d8f7fd011ac556eaa ac1c9b5bbdad7b16fa6d0eec7dbc2875c9dc93a13747118e0087a32d1c8335fa 061d2258a20aeedfc1053585673e64cd15877607958d0571ba851764267f869a 9bee6e7ca306101f239b3d38982c7b6a73acd56aaaf1ed78e9dd6bc212fadf1e
+docker compose --profile scale stop copy
+docker inspect caaff8eb40fea0567313122f37f8bd42a9f3bf4d3833661d8f7fd011ac556eaa
+docker inspect ac1c9b5bbdad7b16fa6d0eec7dbc2875c9dc93a13747118e0087a32d1c8335fa
+docker inspect 061d2258a20aeedfc1053585673e64cd15877607958d0571ba851764267f869a
+docker inspect 9bee6e7ca306101f239b3d38982c7b6a73acd56aaaf1ed78e9dd6bc212fadf1e
+docker inspect caaff8eb40fea0567313122f37f8bd42a9f3bf4d3833661d8f7fd011ac556eaa
+docker inspect ac1c9b5bbdad7b16fa6d0eec7dbc2875c9dc93a13747118e0087a32d1c8335fa
+docker inspect 061d2258a20aeedfc1053585673e64cd15877607958d0571ba851764267f869a
+docker inspect 9bee6e7ca306101f239b3d38982c7b6a73acd56aaaf1ed78e9dd6bc212fadf1e
+docker inspect caaff8eb40fea0567313122f37f8bd42a9f3bf4d3833661d8f7fd011ac556eaa
+docker inspect ac1c9b5bbdad7b16fa6d0eec7dbc2875c9dc93a13747118e0087a32d1c8335fa
+docker inspect 061d2258a20aeedfc1053585673e64cd15877607958d0571ba851764267f869a
+docker inspect 9bee6e7ca306101f239b3d38982c7b6a73acd56aaaf1ed78e9dd6bc212fadf1e
+docker compose exec -T app python /app/container_entrypoint.py python -
+systemctl show cybershield -p MainPID -p NRestarts -p ActiveState
+/home/a14/CET322-CyberShield/.venv/bin/python -
+docker inspect 22532fb315d8bb96a3eedc09a50686c54e01b673cc4dd5d7734206d6b2cae7e4
+docker inspect 686ceba0f99acc0e55066f14cd0f0ed8288be04ed34639967d1f885f7e5e5054
+docker image ls -q --no-trunc
+docker volume ls --format {{.Name}}
+docker network ls --format {{.ID}} {{.Name}}
+docker compose exec -T app python -c import hashlib;print(hashlib.sha256(open('/app/app.py','rb').read()).hexdigest())
+docker compose exec -T app python -c import hashlib;print(hashlib.sha256(open('/app/questions.py','rb').read()).hexdigest())
+docker compose exec -T app python -c import hashlib;print(hashlib.sha256(open('/app/schema.sql','rb').read()).hexdigest())
+docker compose exec -T app python -c import hashlib;print(hashlib.sha256(open('/app/templates/index.html','rb').read()).hexdigest())
+docker compose exec -T app python -c import hashlib;print(hashlib.sha256(open('/app/static/app.js','rb').read()).hexdigest())
+docker compose exec -T app python -c import hashlib;print(hashlib.sha256(open('/app/static/style.css','rb').read()).hexdigest())
+git diff --exit-code HEAD -- app.py questions.py schema.sql static templates tests requirements.txt requirements-dev.txt
+docker compose --profile scale ps --all

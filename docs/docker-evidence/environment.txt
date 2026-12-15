@@ -1,0 +1,34 @@
+docker-host
+a14
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+7.0.0-42-generic
+Docker client 29.1.3 / server 29.1.3
+Docker Compose version 2.40.3+ds1-0ubuntu1~24.04.1
+Python 3.12.16
+postgres (PostgreSQL) 18.7 (Debian 18.7-1.pgdg12+5)
+/var/lib/postgresql/18/docker
+cybershield-tests:docker-stage2 ca4ac0a7f3af 231MB
+cybershield-app:docker-stage2 b1a1f80a5cec 212MB
+postgres:18.7-bookworm e742a2668255 656MB
+gcr.io/k8s-minikube/kicbase:v0.0.51 146cd636030e 1.89GB
+gcr.io/k8s-minikube/kicbase:<none> 4a1c825b6147 1.89GB
+hello-world:latest c567b231f656 25.9kB
+NAME                        IMAGE                           COMMAND                  SERVICE   CREATED              STATUS                          PORTS
+cybershield-docker-app-1    cybershield-app:docker-stage2   "python /app/contain…"   app       2 minutes ago        Up 2 minutes (healthy)          192.168.18.130:8080->5000/tcp
+cybershield-docker-copy-1   cybershield-app:docker-stage2   "python /app/contain…"   copy      About a minute ago   Exited (0) About a minute ago   
+cybershield-docker-copy-2   cybershield-app:docker-stage2   "python /app/contain…"   copy      About a minute ago   Exited (0) About a minute ago   
+cybershield-docker-copy-3   cybershield-app:docker-stage2   "python /app/contain…"   copy      About a minute ago   Exited (0) About a minute ago   
+cybershield-docker-copy-4   cybershield-app:docker-stage2   "python /app/contain…"   copy      About a minute ago   Exited (0) About a minute ago   
+cybershield-docker-db-1     postgres:18.7-bookworm          "docker-entrypoint.s…"   db        8 minutes ago        Up 2 minutes (healthy)          5432/tcp

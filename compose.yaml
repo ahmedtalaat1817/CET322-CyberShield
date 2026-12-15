@@ -1,0 +1,90 @@
+name: cybershield-docker
+x-app: &app
+  image: cybershield-app:docker-stage2
+  build:
+    context: .
+    target: runtime
+  environment:
+    RESULT_STORAGE: postgresql
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_NAME: cybershield
+    DB_USER: cybershield_app
+    APP_PASSWORD_FILE: /run/secrets/app_password
+    HOST: 0.0.0.0
+    PORT: "5000"
+  secrets:
+    - app_password
+  networks:
+    - appnet
+  depends_on:
+    db:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health/ready', timeout=3)"]
+    interval: 5s
+    timeout: 4s
+    retries: 12
+    start_period: 10s
+  restart: unless-stopped
+services:
+  app:
+    <<: *app
+    ports:
+      - "192.168.18.130:8080:5000"
+  db:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_DB: cybershield
+      POSTGRES_USER: cybershield_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+    secrets:
+      - admin_password
+      - app_password
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./deploy/docker/init-db.sh:/docker-entrypoint-initdb.d/10-cybershield.sh:ro
+      - ./schema.sql:/opt/cybershield/schema.sql:ro
+    networks:
+      - appnet
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cybershield_admin -d cybershield"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+  tests:
+    <<: *app
+    image: cybershield-tests:docker-stage2
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+    environment:
+      RESULT_STORAGE: postgresql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: cybershield
+      DB_USER: cybershield_app
+      APP_PASSWORD_FILE: /run/secrets/app_password
+      RUN_POSTGRES_TESTS: "1"
+    healthcheck:
+      disable: true
+    restart: "no"
+  copy:
+    <<: *app
+    profiles: ["scale"]
+    ports:
+      - "127.0.0.1::5000"
+secrets:
+  admin_password:
+    file: ./.local/docker-secrets/admin_password
+  app_password:
+    file: ./.local/docker-secrets/app_password
+volumes:
+  pgdata:
+    name: cybershield_docker_pgdata
+networks:
+  appnet:
+    name: cybershield_docker_net

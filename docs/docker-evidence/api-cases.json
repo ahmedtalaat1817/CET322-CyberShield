@@ -1,0 +1,74 @@
+[
+  {
+    "case": "all-correct",
+    "http_status": 201,
+    "result": {
+      "created_at": "2026-12-15T22:48:58.055763+00:00",
+      "id": "12bdb9e9-4274-489c-896b-993b9b5f17b4",
+      "percentage": 100,
+      "saved": true,
+      "score": 5,
+      "storage": "postgresql",
+      "total": 5
+    }
+  },
+  {
+    "case": "all-wrong",
+    "http_status": 201,
+    "result": {
+      "created_at": "2026-12-15T22:48:58.066918+00:00",
+      "id": "1160d6b4-debc-4bdd-869d-7f0e8f62118d",
+      "percentage": 0,
+      "saved": true,
+      "score": 0,
+      "storage": "postgresql",
+      "total": 5
+    }
+  },
+  {
+    "case": "partial-three",
+    "http_status": 201,
+    "result": {
+      "created_at": "2026-12-15T22:48:58.076632+00:00",
+      "id": "9833b858-4767-4b8d-9852-eb1d04137508",
+      "percentage": 60,
+      "saved": true,
+      "score": 3,
+      "storage": "postgresql",
+      "total": 5
+    }
+  },
+  {
+    "case": "timeout-two-answered",
+    "http_status": 201,
+    "result": {
+      "created_at": "2026-12-15T22:48:58.087093+00:00",
+      "id": "61456e19-b8c9-4ae1-b02b-f93c73e94d3c",
+      "percentage": 40,
+      "saved": true,
+      "score": 2,
+      "storage": "postgresql",
+      "total": 5
+    }
+  },
+  {
+    "case": "unanswered",
+    "http_status": 201,
+    "result": {
+      "created_at": "2026-12-15T22:48:58.097406+00:00",
+      "id": "c6567b21-2638-48d4-93fc-d5c6a50d4e4e",
+      "percentage": 0,
+      "saved": true,
+      "score": 0,
+      "storage": "postgresql",
+      "total": 5
+    }
+  },
+  {
+    "case": "invalid-answer-id",
+    "http_status": 400,
+    "result": {
+      "error": "Provide answers using only known question IDs."
+    }
+  }
+]

@@ -1,0 +1,15 @@
+**
+!requirements.txt
+!requirements-dev.txt
+!app.py
+!questions.py
+!schema.sql
+!templates/
+!templates/**
+!static/
+!static/**
+!tests/
+!tests/*.py
+!deploy/
+!deploy/docker/
+!deploy/docker/entrypoint.py

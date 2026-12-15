@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-12-16T00:48:57+02:00",
+  "hostname": "docker-host",
+  "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n",
+  "vm_health_checks_during_scale": 19,
+  "volume_mount": {
+    "Type": "volume",
+    "Name": "cybershield_docker_pgdata",
+    "Destination": "/var/lib/postgresql",
+    "RW": true
+  },
+  "app_container_id": "abac3ba3d697f14a3ecd44236ae5e09f7ff58905f4186d2509755ec88a1f1b50",
+  "db_container_id": "4e6001076c89c927fa2db0e5a92eee65dfd7c804d72f81a322677c93e2e28e7c",
+  "network": "cybershield_docker_net",
+  "network_database_check": {
+    "db_dns": "172.18.0.2",
+    "database": "cybershield",
+    "app_role": "cybershield_app",
+    "server_ip": "172.18.0.2",
+    "server_version": "PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+  },
+  "rows_before_restart": 11,
+  "restart_to_http_ready_seconds": 11.059,
+  "rows_after_restart": 11,
+  "same_container_ids_after_restart": true,
+  "same_volume_after_restart": true,
+  "references_retrieved_after_restart": 11,
+  "app_stop_behavior": "Connection unavailable on 8080; VM still ready",
+  "app_start_to_http_ready_seconds": 1.441,
+  "idle_sample_delay_seconds": 10,
+  "idle_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"abac3ba3d697f14a3ecd44236ae5e09f7ff58905f4186d2509755ec88a1f1b50\",\"ID\":\"abac3ba3d697\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"32.1MiB / 7.704GiB\",\"Name\":\"cybershield-docker-app-1\",\"NetIO\":\"7.8kB / 4.82kB\",\"PIDs\":\"5\"}\n{\"BlockIO\":\"0B / 17MB\",\"CPUPerc\":\"0.04%\",\"Container\":\"4e6001076c89c927fa2db0e5a92eee65dfd7c804d72f81a322677c93e2e28e7c\",\"ID\":\"4e6001076c89\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"24.45MiB / 7.704GiB\",\"Name\":\"cybershield-docker-db-1\",\"NetIO\":\"27.3kB / 31.4kB\",\"PIDs\":\"9\"}",
+  "images": [
+    {
+      "tag": "cybershield-app:docker-stage2",
+      "id": "sha256:53e93492a0f26aeca22e1efa5058a2a2db3a840d90695f5108c6cea902d82484",
+      "size_bytes": 51746485,
+      "repo_digests": [
+        "cybershield-app@sha256:53e93492a0f26aeca22e1efa5058a2a2db3a840d90695f5108c6cea902d82484"
+      ]
+    },
+    {
+      "tag": "postgres:18.7-bookworm",
+      "id": "sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35",
+      "size_bytes": 163657131,
+      "repo_digests": [
+        "postgres@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35"
+      ]
+    }
+  ],
+  "volume_usage_kib": "64192",
+  "vm_memory_mib": "total        used        free      shared  buff/cache   available\nMem:            7889        1701        2663          58        3881        6187\nSwap:           3866           0        3866",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        30G   16G   13G  55% /",
+  "docker_disk_summary": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          6         4         2.704GB   2.101GB (77%)\nContainers      4         2         3.981MB   3.932MB (98%)\nLocal Volumes   2         2         1.185GB   0B (0%)\nBuild Cache     18        0         231.3MB   19.65MB",
+  "four_copies_ready_seconds": 2.431,
+  "four_copies_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"86d9934575d71cad1dab77d73011348834b9063f4f41856895ad4b42dc54eaa6\",\"ID\":\"86d9934575d7\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"32.26MiB / 7.704GiB\",\"Name\":\"cybershield-docker-copy-1\",\"NetIO\":\"10.9kB / 9.04kB\",\"PIDs\":\"5\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"1daf6fa0cbab9be59d19af889b94b6d120baa48fb136e540ca09508d1cf61c4d\",\"ID\":\"1daf6fa0cbab\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"32.24MiB / 7.704GiB\",\"Name\":\"cybershield-docker-copy-2\",\"NetIO\":\"10.8kB / 8.88kB\",\"PIDs\":\"5\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"917d1fe4ec86511516fa4157685305090afd9b0cd94603cda5539e26096091d3\",\"ID\":\"917d1fe4ec86\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"32.22MiB / 7.704GiB\",\"Name\":\"cybershield-docker-copy-3\",\"NetIO\":\"10.8kB / 8.75kB\",\"PIDs\":\"5\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.01%\",\"Container\":\"9e130c89173bd51006a31bbf10a95b88d6ae2869e66d0c1bfe34ba19f555a3d4\",\"ID\":\"9e130c89173b\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"32.22MiB / 7.704GiB\",\"Name\":\"cybershield-docker-copy-4\",\"NetIO\":\"10.6kB / 8.81kB\",\"PIDs\":\"5\"}",
+  "four_copy_effort": {
+    "command": "docker compose --profile scale up -d --no-deps --scale copy=4 copy",
+    "invocations_after_preparation": 1,
+    "additional_app_containers": 4,
+    "peak_total_app_containers": 5,
+    "new_images_needed": 0,
+    "new_databases": 0,
+    "new_volumes": 0,
+    "new_vm_installations": 0,
+    "preparation_time_measured": false,
+    "note": "Four extra containers in the same Ubuntu VM, shared stage DB; not four VMs or load balancing."
+  },
+  "copies": [
+    {
+      "id": "86d9934575d71cad1dab77d73011348834b9063f4f41856895ad4b42dc54eaa6",
+      "host_port": "32771",
+      "ready": true
+    },
+    {
+      "id": "1daf6fa0cbab9be59d19af889b94b6d120baa48fb136e540ca09508d1cf61c4d",
+      "host_port": "32768",
+      "ready": true
+    },
+    {
+      "id": "917d1fe4ec86511516fa4157685305090afd9b0cd94603cda5539e26096091d3",
+      "host_port": "32769",
+      "ready": true
+    },
+    {
+      "id": "9e130c89173bd51006a31bbf10a95b88d6ae2869e66d0c1bfe34ba19f555a3d4",
+      "host_port": "32770",
+      "ready": true
+    }
+  ],
+  "temporary_copies_stopped_not_deleted": true,
+  "all_stage_rows_unchanged_after_measurements": true,
+  "vm_service_after": "MainPID=15434\nNRestarts=0\nActiveState=active",
+  "original_vm_rows_unchanged": true,
+  "all_preexisting_docker_resources_preserved": true,
+  "app_image_matches_approved_source": true,
+  "final_docker_ready": true,
+  "final_vm_ready": true,
+  "container_status": "NAME                        IMAGE                           COMMAND                  SERVICE   CREATED          STATUS                        PORTS\ncybershield-docker-app-1    cybershield-app:docker-stage2   \"python /app/contain\u2026\"   app       5 minutes ago    Up 40 seconds (healthy)       192.168.18.130:8080->5000/tcp\ncybershield-docker-copy-1   cybershield-app:docker-stage2   \"python /app/contain\u2026\"   copy      27 seconds ago   Exited (137) 2 seconds ago    \ncybershield-docker-copy-2   cybershield-app:docker-stage2   \"python /app/contain\u2026\"   copy      27 seconds ago   Exited (137) 2 seconds ago    \ncybershield-docker-copy-3   cybershield-app:docker-stage2   \"python /app/contain\u2026\"   copy      27 seconds ago   Exited (137) 2 seconds ago    \ncybershield-docker-copy-4   cybershield-app:docker-stage2   \"python /app/contain\u2026\"   copy      27 seconds ago   Exited (137) 2 seconds ago    \ncybershield-docker-db-1     postgres:18.7-bookworm          \"docker-entrypoint.s\u2026\"   db        5 minutes ago    Up About a minute (healthy)   5432/tcp"
+}

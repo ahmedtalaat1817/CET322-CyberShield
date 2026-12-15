@@ -40,3 +40,11 @@ PostgreSQL numbered data files manually or treat them as disposable cache.
 The pre-cleanup full backup and new cleanup test evidence are under
 `.local/postgresql/cleanup-backups/cleanup-20261213-v1/`. That private local folder
 is excluded from Git. The backup includes local secrets and must stay private.
+
+## Docker deployment
+
+- [Arabic Docker handover](DOCKER_HANDOVER_AR.md)
+- [Docker setup and operation](../deploy/docker/README.md)
+- [Final deployment checks and metrics](docker-evidence/final/verification.json)
+- [Actual PostgreSQL records](docker-evidence/final/results-select.txt)
+- [Windows browser result](docker-evidence/saved-result-5-of-5.jpg)
