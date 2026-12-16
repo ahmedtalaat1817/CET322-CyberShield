@@ -1,0 +1,2226 @@
+{
+  "timestamp": "2026-12-16T01:33:45+02:00",
+  "hostname": "docker-host",
+  "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n",
+  "nodeport_url": "http://192.168.49.2:30100",
+  "windows_url": "http://192.168.18.130:8081",
+  "node": {
+    "apiVersion": "v1",
+    "items": [
+      {
+        "apiVersion": "v1",
+        "kind": "Node",
+        "metadata": {
+          "annotations": {
+            "node.alpha.kubernetes.io/ttl": "0",
+            "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+          },
+          "creationTimestamp": "2026-11-28T02:52:55Z",
+          "labels": {
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/os": "linux",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "minikube",
+            "kubernetes.io/os": "linux",
+            "minikube.k8s.io/commit": "7a9f6a841470a207de8cf4bafcccee0969d8ba10",
+            "minikube.k8s.io/name": "minikube",
+            "minikube.k8s.io/primary": "true",
+            "minikube.k8s.io/updated_at": "2026_11_28T04_52_58_0700",
+            "minikube.k8s.io/version": "v1.39.0",
+            "node-role.kubernetes.io/control-plane": "",
+            "node.kubernetes.io/exclude-from-external-load-balancers": ""
+          },
+          "name": "minikube",
+          "resourceVersion": "1555",
+          "uid": "20a9b468-bb3f-450c-9da0-e66e985ab951"
+        },
+        "spec": {
+          "podCIDR": "10.244.0.0/24",
+          "podCIDRs": [
+            "10.244.0.0/24"
+          ]
+        },
+        "status": {
+          "addresses": [
+            {
+              "address": "192.168.49.2",
+              "type": "InternalIP"
+            },
+            {
+              "address": "minikube",
+              "type": "Hostname"
+            }
+          ],
+          "allocatable": {
+            "cpu": "4",
+            "ephemeral-storage": "31523246080",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "8078708Ki",
+            "pods": "110"
+          },
+          "capacity": {
+            "cpu": "4",
+            "ephemeral-storage": "31523246080",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "8078708Ki",
+            "pods": "110"
+          },
+          "conditions": [
+            {
+              "lastHeartbeatTime": "2026-12-15T23:28:41Z",
+              "lastTransitionTime": "2026-11-28T02:52:53Z",
+              "message": "kubelet has sufficient memory available",
+              "reason": "KubeletHasSufficientMemory",
+              "status": "False",
+              "type": "MemoryPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-12-15T23:28:41Z",
+              "lastTransitionTime": "2026-11-28T02:52:53Z",
+              "message": "kubelet has no disk pressure",
+              "reason": "KubeletHasNoDiskPressure",
+              "status": "False",
+              "type": "DiskPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-12-15T23:28:41Z",
+              "lastTransitionTime": "2026-11-28T02:52:53Z",
+              "message": "kubelet has sufficient PID available",
+              "reason": "KubeletHasSufficientPID",
+              "status": "False",
+              "type": "PIDPressure"
+            },
+            {
+              "lastHeartbeatTime": "2026-12-15T23:28:41Z",
+              "lastTransitionTime": "2026-11-28T02:53:30Z",
+              "message": "kubelet is posting ready status",
+              "reason": "KubeletReady",
+              "status": "True",
+              "type": "Ready"
+            }
+          ],
+          "daemonEndpoints": {
+            "kubeletEndpoint": {
+              "Port": 10250
+            }
+          },
+          "declaredFeatures": [
+            "ExtendWebSocketsToKubelet",
+            "InPlacePodLevelResourcesVerticalScaling",
+            "InPlacePodVerticalScalingInitContainers",
+            "RestartAllContainersOnContainerExits"
+          ],
+          "features": {
+            "supplementalGroupsPolicy": true
+          },
+          "images": [
+            {
+              "names": [
+                "docker.io/library/postgres:18.7-bookworm"
+              ],
+              "sizeBytes": 163649593
+            },
+            {
+              "names": [
+                "docker.io/library/cybershield-tests:docker-stage2"
+              ],
+              "sizeBytes": 56019489
+            },
+            {
+              "names": [
+                "docker.io/library/cybershield-app:docker-stage2"
+              ],
+              "sizeBytes": 51745427
+            },
+            {
+              "names": [
+                "docker.io/kindest/kindnetd@sha256:07a4b3fe0077a0ae606cc0a200fc25a28fa64dcc30b8d311b461089969449f9a",
+                "docker.io/kindest/kindnetd:v20250512-df8de77b"
+              ],
+              "sizeBytes": 44375501
+            },
+            {
+              "names": [
+                "docker.io/kindest/kindnetd@sha256:526969f0a1a7a788a7a96f53a4ad3b51607bde7bb2841edf52a02916e8d52650",
+                "docker.io/kindest/kindnetd:v20260820-69b56db7"
+              ],
+              "sizeBytes": 39744255
+            },
+            {
+              "names": [
+                "registry.k8s.io/kube-apiserver@sha256:d1045e5c6d2f016797d22143eba7502e1bb712a4681836a7c35763a9c192dd70",
+                "registry.k8s.io/kube-apiserver:v1.37.0"
+              ],
+              "sizeBytes": 31171933
+            },
+            {
+              "names": [
+                "registry.k8s.io/kube-proxy@sha256:77bf2b08ff8ac1a4a446cffaa85e79e87379c8cb54fcf60f2cb6c62c966829c8",
+                "registry.k8s.io/kube-proxy:v1.37.0"
+              ],
+              "sizeBytes": 30200433
+            },
+            {
+              "names": [
+                "docker.io/library/nginx@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
+                "docker.io/library/nginx:alpine"
+              ],
+              "sizeBytes": 28837722
+            },
+            {
+              "names": [
+                "registry.k8s.io/kube-controller-manager@sha256:997c997924eb8574f63f204a0b0af133aaf33c10df84009c32d34037f4e0e077",
+                "registry.k8s.io/kube-controller-manager:v1.37.0"
+              ],
+              "sizeBytes": 27291057
+            },
+            {
+              "names": [
+                "registry.k8s.io/coredns/coredns@sha256:900f9c109f7a33545d3c811516e8376df9019147b750f5ce3e254468769176ea",
+                "registry.k8s.io/coredns/coredns:v1.14.6"
+              ],
+              "sizeBytes": 23758055
+            },
+            {
+              "names": [
+                "registry.k8s.io/etcd@sha256:6ecefbe2510c4a30573a62a4d6dd175acf881ca67003fcd91849a16df7a724d5",
+                "registry.k8s.io/etcd:3.7.0-0"
+              ],
+              "sizeBytes": 22342384
+            },
+            {
+              "names": [
+                "registry.k8s.io/kube-scheduler@sha256:a27622f132aa09cf2461ba077894a070c0186ec607366d14e805912d4804d11f",
+                "registry.k8s.io/kube-scheduler:v1.37.0"
+              ],
+              "sizeBytes": 20845306
+            },
+            {
+              "names": [
+                "gcr.io/k8s-minikube/storage-provisioner@sha256:18eb69d1418e854ad5a19e399310e52808a8321e4c441c1dddad8977a0d7a944",
+                "gcr.io/k8s-minikube/storage-provisioner:v5"
+              ],
+              "sizeBytes": 9058936
+            },
+            {
+              "names": [
+                "registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4",
+                "registry.k8s.io/pause:3.10.2"
+              ],
+              "sizeBytes": 320805
+            }
+          ],
+          "nodeInfo": {
+            "architecture": "amd64",
+            "bootID": "6921bd65-e202-40da-bb96-66b97d687bcd",
+            "containerRuntimeVersion": "containerd://2.3.4",
+            "kernelVersion": "7.0.0-42-generic",
+            "kubeProxyVersion": "",
+            "kubeletVersion": "v1.37.0",
+            "machineID": "b7566eefbea02b7ce85821e86a97158b",
+            "operatingSystem": "linux",
+            "osImage": "Debian GNU/Linux 12 (bookworm)",
+            "runningInUserNamespace": false,
+            "swap": {
+              "capacity": 4054839296
+            },
+            "systemUUID": "cb7a6b7a-ee28-4e52-9b6b-3451c333c6c0"
+          },
+          "runtimeHandlers": [
+            {
+              "features": {
+                "recursiveReadOnlyMounts": true,
+                "userNamespaces": true
+              },
+              "name": ""
+            },
+            {
+              "features": {
+                "recursiveReadOnlyMounts": true,
+                "userNamespaces": true
+              },
+              "name": "runc"
+            }
+          ]
+        }
+      }
+    ],
+    "kind": "List",
+    "metadata": {
+      "resourceVersion": ""
+    }
+  },
+  "initial_two_pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-15T23:28:32Z",
+        "generateName": "webapp-deployment-74c4c9d9bd-",
+        "generation": 1,
+        "labels": {
+          "app": "webapp",
+          "pod-template-hash": "74c4c9d9bd"
+        },
+        "name": "webapp-deployment-74c4c9d9bd-9lj4f",
+        "namespace": "cybershield",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "webapp-deployment-74c4c9d9bd",
+            "uid": "36e4e559-af7f-49d4-881b-5ee0e4d392e9"
+          }
+        ],
+        "resourceVersion": "1528",
+        "uid": "58cfd6ea-d0f5-409e-b057-2fcb3eab8af2"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "DB_HOST",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_HOST",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_PORT",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_PORT",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_NAME",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_NAME",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_USER",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_USER",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "RESULT_STORAGE",
+                "value": "postgresql"
+              },
+              {
+                "name": "APP_PASSWORD_FILE",
+                "value": "/run/secrets/app_password"
+              },
+              {
+                "name": "HOST",
+                "value": "0.0.0.0"
+              },
+              {
+                "name": "PORT",
+                "value": "5000"
+              }
+            ],
+            "image": "cybershield-app:docker-stage2",
+            "imagePullPolicy": "Never",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health/live",
+                "port": 5000,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 10,
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "webapp",
+            "ports": [
+              {
+                "containerPort": 5000,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health/ready",
+                "port": 5000,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 2,
+              "periodSeconds": 2,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/run/secrets",
+                "name": "passwords",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "minikube",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "passwords",
+            "secret": {
+              "defaultMode": 292,
+              "items": [
+                {
+                  "key": "app_password",
+                  "path": "app_password"
+                }
+              ],
+              "secretName": "postgres-secret"
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "64Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:32Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:32Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:35Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:35Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:32Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "64Mi"
+            },
+            "containerID": "containerd://6a0835c65f98fb5a47d75dbc76d2122a54c907ef24ea30415e20afa4839a9b49",
+            "image": "docker.io/library/cybershield-app:docker-stage2",
+            "imageID": "sha256:e74b51cd3cc51c26f9f5027d06740c65a05f0b92fa2a19dfe6629d6ad8afaa41",
+            "lastState": {},
+            "name": "webapp",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-15T23:28:33Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/run/secrets",
+                "name": "passwords",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.49.2",
+        "hostIPs": [
+          {
+            "ip": "192.168.49.2"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.0.8",
+        "podIPs": [
+          {
+            "ip": "10.244.0.8"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "requests": {
+            "cpu": "79m",
+            "memory": "64Mi"
+          }
+        },
+        "startTime": "2026-12-15T23:28:32Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-15T23:28:23Z",
+        "generateName": "webapp-deployment-74c4c9d9bd-",
+        "generation": 1,
+        "labels": {
+          "app": "webapp",
+          "pod-template-hash": "74c4c9d9bd"
+        },
+        "name": "webapp-deployment-74c4c9d9bd-sjq5k",
+        "namespace": "cybershield",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "webapp-deployment-74c4c9d9bd",
+            "uid": "36e4e559-af7f-49d4-881b-5ee0e4d392e9"
+          }
+        ],
+        "resourceVersion": "1482",
+        "uid": "3681d7c3-375d-4831-97c6-e3428e695a2f"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "DB_HOST",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_HOST",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_PORT",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_PORT",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_NAME",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_NAME",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_USER",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_USER",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "RESULT_STORAGE",
+                "value": "postgresql"
+              },
+              {
+                "name": "APP_PASSWORD_FILE",
+                "value": "/run/secrets/app_password"
+              },
+              {
+                "name": "HOST",
+                "value": "0.0.0.0"
+              },
+              {
+                "name": "PORT",
+                "value": "5000"
+              }
+            ],
+            "image": "cybershield-app:docker-stage2",
+            "imagePullPolicy": "Never",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health/live",
+                "port": 5000,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 10,
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "webapp",
+            "ports": [
+              {
+                "containerPort": 5000,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health/ready",
+                "port": 5000,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 2,
+              "periodSeconds": 2,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/run/secrets",
+                "name": "passwords",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "minikube",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "passwords",
+            "secret": {
+              "defaultMode": 292,
+              "items": [
+                {
+                  "key": "app_password",
+                  "path": "app_password"
+                }
+              ],
+              "secretName": "postgres-secret"
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "64Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:24Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:23Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:32Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:32Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:28:23Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "64Mi"
+            },
+            "containerID": "containerd://53971f4d5d8c884077885a1c7b7ea5496366701f508b3b4b12ce072de3b9934e",
+            "image": "docker.io/library/cybershield-app:docker-stage2",
+            "imageID": "sha256:e74b51cd3cc51c26f9f5027d06740c65a05f0b92fa2a19dfe6629d6ad8afaa41",
+            "lastState": {},
+            "name": "webapp",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-15T23:28:24Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/run/secrets",
+                "name": "passwords",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.49.2",
+        "hostIPs": [
+          {
+            "ip": "192.168.49.2"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.0.7",
+        "podIPs": [
+          {
+            "ip": "10.244.0.7"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "requests": {
+            "cpu": "79m",
+            "memory": "64Mi"
+          }
+        },
+        "startTime": "2026-12-15T23:28:23Z"
+      }
+    }
+  ],
+  "pvc_before": {
+    "uid": "dd2ad0f9-1f75-43e3-a9c4-ac5380d6f6ad",
+    "pv": "pvc-dd2ad0f9-1f75-43e3-a9c4-ac5380d6f6ad",
+    "phase": "Bound"
+  },
+  "rows_before": 9,
+  "idle_two_replicas": {
+    "node_memory": {
+      "time": "2026-12-15T23:33:57Z",
+      "availableBytes": 7223783424,
+      "usageBytes": 2651062272,
+      "workingSetBytes": 1048813568,
+      "rssBytes": 611508224,
+      "pageFaults": 1953479,
+      "majorPageFaults": 1983,
+      "psi": {
+        "full": {
+          "total": 165120,
+          "avg10": 0,
+          "avg60": 0,
+          "avg300": 0
+        },
+        "some": {
+          "total": 168160,
+          "avg10": 0,
+          "avg60": 0,
+          "avg300": 0
+        }
+      }
+    },
+    "pods": [
+      {
+        "name": "webapp-deployment-74c4c9d9bd-9lj4f",
+        "uid": "58cfd6ea-d0f5-409e-b057-2fcb3eab8af2",
+        "memory": {
+          "time": "2026-12-15T23:33:48Z",
+          "availableBytes": 233992192,
+          "usageBytes": 34455552,
+          "workingSetBytes": 34443264,
+          "rssBytes": 32448512,
+          "pageFaults": 27384,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "cpu": {
+          "time": "2026-12-15T23:33:48Z",
+          "usageNanoCores": 46192450,
+          "usageCoreNanoSeconds": 2330856000,
+          "psi": {
+            "full": {
+              "total": 1267921,
+              "avg10": 3.8,
+              "avg60": 0.68,
+              "avg300": 0.18
+            },
+            "some": {
+              "total": 1270164,
+              "avg10": 3.8,
+              "avg60": 0.68,
+              "avg300": 0.18
+            }
+          }
+        }
+      },
+      {
+        "name": "webapp-deployment-74c4c9d9bd-sjq5k",
+        "uid": "3681d7c3-375d-4831-97c6-e3428e695a2f",
+        "memory": {
+          "time": "2026-12-15T23:33:55Z",
+          "availableBytes": 233398272,
+          "usageBytes": 35086336,
+          "workingSetBytes": 35037184,
+          "rssBytes": 32501760,
+          "pageFaults": 16104,
+          "majorPageFaults": 2,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "cpu": {
+          "time": "2026-12-15T23:33:55Z",
+          "usageNanoCores": 3679117,
+          "usageCoreNanoSeconds": 1917187000,
+          "psi": {
+            "full": {
+              "total": 591462,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0.02
+            },
+            "some": {
+              "total": 594102,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0.02
+            }
+          }
+        }
+      },
+      {
+        "name": "postgres-deployment-7cc54d6ccb-pzn58",
+        "uid": "c97d61c5-adb3-41ee-b1d7-81356f82ca6b",
+        "memory": {
+          "time": "2026-12-15T23:34:02Z",
+          "availableBytes": 495796224,
+          "usageBytes": 106491904,
+          "workingSetBytes": 41074688,
+          "rssBytes": 5885952,
+          "pageFaults": 762437,
+          "majorPageFaults": 15,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "cpu": {
+          "time": "2026-12-15T23:34:02Z",
+          "usageNanoCores": 21002040,
+          "usageCoreNanoSeconds": 8189018000,
+          "psi": {
+            "full": {
+              "total": 115624,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 169066,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "self_healing": {
+    "elapsed_seconds": 3.16,
+    "samples": 30,
+    "non_200": 0,
+    "readings": [
+      {
+        "elapsed": 0.013,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.024,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 0.233,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.246,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 0.463,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.478,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 0.689,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.7,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 0.913,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.924,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 1.136,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 1.151,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 1.362,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 1.379,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 1.589,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 1.601,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 1.813,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 1.824,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.037,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.049,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.26,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.272,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.485,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.494,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.706,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.717,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.929,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.939,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 3.15,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 3.16,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      }
+    ],
+    "deleted_name": "webapp-deployment-74c4c9d9bd-9lj4f",
+    "deleted_uid": "58cfd6ea-d0f5-409e-b057-2fcb3eab8af2",
+    "replacement_pods": [
+      {
+        "name": "webapp-deployment-74c4c9d9bd-8r7r8",
+        "uid": "3afa9482-ba3d-41cc-bd09-f102493dc3ee",
+        "ip": "10.244.0.10"
+      },
+      {
+        "name": "webapp-deployment-74c4c9d9bd-sjq5k",
+        "uid": "3681d7c3-375d-4831-97c6-e3428e695a2f",
+        "ip": "10.244.0.7"
+      }
+    ]
+  },
+  "scale_four_ready_seconds": 3.093,
+  "four_service_endpoints": [
+    "10.244.0.7",
+    "10.244.0.10",
+    "10.244.0.11",
+    "10.244.0.12"
+  ],
+  "four_pod_database_checks": [
+    {
+      "database": "cybershield",
+      "role": "cybershield_app",
+      "server_ip": "10.244.0.6",
+      "row_count": 9,
+      "name": "webapp-deployment-74c4c9d9bd-58n4q",
+      "uid": "231b7320-25c5-42da-94ca-fe3db07d60d9",
+      "ip": "10.244.0.12"
+    },
+    {
+      "database": "cybershield",
+      "role": "cybershield_app",
+      "server_ip": "10.244.0.6",
+      "row_count": 9,
+      "name": "webapp-deployment-74c4c9d9bd-79tsf",
+      "uid": "5d86620e-da68-4576-8433-ffbabd459681",
+      "ip": "10.244.0.11"
+    },
+    {
+      "database": "cybershield",
+      "role": "cybershield_app",
+      "server_ip": "10.244.0.6",
+      "row_count": 9,
+      "name": "webapp-deployment-74c4c9d9bd-8r7r8",
+      "uid": "3afa9482-ba3d-41cc-bd09-f102493dc3ee",
+      "ip": "10.244.0.10"
+    },
+    {
+      "database": "cybershield",
+      "role": "cybershield_app",
+      "server_ip": "10.244.0.6",
+      "row_count": 9,
+      "name": "webapp-deployment-74c4c9d9bd-sjq5k",
+      "uid": "3681d7c3-375d-4831-97c6-e3428e695a2f",
+      "ip": "10.244.0.7"
+    }
+  ],
+  "idle_four_replicas": {
+    "node_memory": {
+      "time": "2026-12-15T23:34:27Z",
+      "availableBytes": 7126380544,
+      "usageBytes": 2733604864,
+      "workingSetBytes": 1146216448,
+      "rssBytes": 690053120,
+      "pageFaults": 2239366,
+      "majorPageFaults": 1987,
+      "psi": {
+        "full": {
+          "total": 165697,
+          "avg10": 0,
+          "avg60": 0,
+          "avg300": 0
+        },
+        "some": {
+          "total": 168736,
+          "avg10": 0,
+          "avg60": 0,
+          "avg300": 0
+        }
+      }
+    },
+    "pods": [
+      {
+        "name": "postgres-deployment-7cc54d6ccb-pzn58",
+        "uid": "c97d61c5-adb3-41ee-b1d7-81356f82ca6b",
+        "memory": {
+          "time": "2026-12-15T23:34:20Z",
+          "availableBytes": 495718400,
+          "usageBytes": 105172992,
+          "workingSetBytes": 41152512,
+          "rssBytes": 5885952,
+          "pageFaults": 838774,
+          "majorPageFaults": 15,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "cpu": {
+          "time": "2026-12-15T23:34:20Z",
+          "usageNanoCores": 41961679,
+          "usageCoreNanoSeconds": 8949109000,
+          "psi": {
+            "full": {
+              "total": 150435,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 213376,
+              "avg10": 0.06,
+              "avg60": 0.02,
+              "avg300": 0
+            }
+          }
+        }
+      },
+      {
+        "name": "webapp-deployment-74c4c9d9bd-58n4q",
+        "uid": "231b7320-25c5-42da-94ca-fe3db07d60d9",
+        "memory": {
+          "time": "2026-12-15T23:34:19Z",
+          "availableBytes": 233558016,
+          "usageBytes": 34877440,
+          "workingSetBytes": 34877440,
+          "rssBytes": 32378880,
+          "pageFaults": 27117,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "cpu": {
+          "time": "2026-12-15T23:34:19Z",
+          "usageNanoCores": 146450979,
+          "usageCoreNanoSeconds": 1515609000,
+          "psi": {
+            "full": {
+              "total": 979231,
+              "avg10": 4.78,
+              "avg60": 1.44,
+              "avg300": 0.32
+            },
+            "some": {
+              "total": 982631,
+              "avg10": 4.78,
+              "avg60": 1.44,
+              "avg300": 0.32
+            }
+          }
+        }
+      },
+      {
+        "name": "webapp-deployment-74c4c9d9bd-8r7r8",
+        "uid": "3afa9482-ba3d-41cc-bd09-f102493dc3ee",
+        "memory": {
+          "time": "2026-12-15T23:34:18Z",
+          "availableBytes": 234020864,
+          "usageBytes": 34430976,
+          "workingSetBytes": 34414592,
+          "rssBytes": 32428032,
+          "pageFaults": 49568,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "cpu": {
+          "time": "2026-12-15T23:34:18Z",
+          "usageNanoCores": 174434084,
+          "usageCoreNanoSeconds": 2815840000,
+          "psi": {
+            "full": {
+              "total": 2201078,
+              "avg10": 8.14,
+              "avg60": 2.96,
+              "avg300": 0.7
+            },
+            "some": {
+              "total": 2205286,
+              "avg10": 8.14,
+              "avg60": 2.96,
+              "avg300": 0.7
+            }
+          }
+        }
+      },
+      {
+        "name": "webapp-deployment-74c4c9d9bd-sjq5k",
+        "uid": "3681d7c3-375d-4831-97c6-e3428e695a2f",
+        "memory": {
+          "time": "2026-12-15T23:34:24Z",
+          "availableBytes": 232873984,
+          "usageBytes": 35610624,
+          "workingSetBytes": 35561472,
+          "rssBytes": 32501760,
+          "pageFaults": 27119,
+          "majorPageFaults": 2,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "cpu": {
+          "time": "2026-12-15T23:34:24Z",
+          "usageNanoCores": 62018432,
+          "usageCoreNanoSeconds": 2860327000,
+          "psi": {
+            "full": {
+              "total": 1096222,
+              "avg10": 2.38,
+              "avg60": 0.7,
+              "avg300": 0.18
+            },
+            "some": {
+              "total": 1099930,
+              "avg10": 2.38,
+              "avg60": 0.7,
+              "avg300": 0.18
+            }
+          }
+        }
+      },
+      {
+        "name": "webapp-deployment-74c4c9d9bd-79tsf",
+        "uid": "5d86620e-da68-4576-8433-ffbabd459681",
+        "memory": {
+          "time": "2026-12-15T23:34:19Z",
+          "availableBytes": 233558016,
+          "usageBytes": 34881536,
+          "workingSetBytes": 34877440,
+          "rssBytes": 32378880,
+          "pageFaults": 27073,
+          "majorPageFaults": 0,
+          "psi": {
+            "full": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            },
+            "some": {
+              "total": 0,
+              "avg10": 0,
+              "avg60": 0,
+              "avg300": 0
+            }
+          }
+        },
+        "cpu": {
+          "time": "2026-12-15T23:34:19Z",
+          "usageNanoCores": 142391605,
+          "usageCoreNanoSeconds": 1497731000,
+          "psi": {
+            "full": {
+              "total": 1106695,
+              "avg10": 5.27,
+              "avg60": 1.49,
+              "avg300": 0.33
+            },
+            "some": {
+              "total": 1108048,
+              "avg10": 5.27,
+              "avg60": 1.49,
+              "avg300": 0.33
+            }
+          }
+        }
+      }
+    ]
+  },
+  "four_copy_effort": {
+    "command": "kubectl -n cybershield scale deployment webapp-deployment --replicas=4",
+    "commands_to_scale": 1,
+    "before": 2,
+    "after": 4,
+    "new_images": 0,
+    "new_databases": 0,
+    "new_pvc": 0,
+    "note": "Four total app Pods on the same one-node cluster, not four extra Pods."
+  },
+  "all_application_pods_replaced": [
+    {
+      "name": "webapp-deployment-74c4c9d9bd-58n4q",
+      "uid": "231b7320-25c5-42da-94ca-fe3db07d60d9",
+      "rows_unchanged": true
+    },
+    {
+      "name": "webapp-deployment-74c4c9d9bd-sjq5k",
+      "uid": "3681d7c3-375d-4831-97c6-e3428e695a2f",
+      "rows_unchanged": true
+    }
+  ],
+  "database_replacement": {
+    "elapsed_seconds": 6.802,
+    "samples": 18,
+    "non_200": 13,
+    "readings": [
+      {
+        "elapsed": 0.012,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.024,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.227,
+        "url": "http://192.168.49.2:30100",
+        "status": 0
+      },
+      {
+        "elapsed": 2.231,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 2.435,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 2.438,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 2.642,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 2.647,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 2.851,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 2.854,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 3.057,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 3.06,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 3.264,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 4.298,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 6.501,
+        "url": "http://192.168.49.2:30100",
+        "status": 0
+      },
+      {
+        "elapsed": 6.513,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 6.723,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 6.735,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      }
+    ],
+    "before_uid": "c97d61c5-adb3-41ee-b1d7-81356f82ca6b",
+    "after_uid": "d18dcf72-6a1f-45a6-837c-49964dbd845f"
+  },
+  "same_pvc_and_pv_after_database_replacement": true,
+  "rows_after_all_tests": 9,
+  "retrieved_saved_references": 9,
+  "service_identity_unchanged": true,
+  "vm_rows_preserved": 6,
+  "docker_rows_preserved": 16,
+  "vm_service_unchanged": true,
+  "preexisting_workloads_services_pvcs_preserved": true,
+  "postgres_data_usage_kib": "64192",
+  "host_disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        30G   17G   12G  60% /",
+  "host_memory_mib": "total        used        free      shared  buff/cache   available\nMem:            7889        2464         274          85        5534        5424\nSwap:           3866           0        3866",
+  "approved_docker_image_id": "sha256:b1a1f80a5cec8020993db48dd0adeee010dac6c00099302658a49c7f44b2d839",
+  "final_pods": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-15T23:34:32Z",
+        "generateName": "webapp-deployment-74c4c9d9bd-",
+        "generation": 1,
+        "labels": {
+          "app": "webapp",
+          "pod-template-hash": "74c4c9d9bd"
+        },
+        "name": "webapp-deployment-74c4c9d9bd-4tj46",
+        "namespace": "cybershield",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "webapp-deployment-74c4c9d9bd",
+            "uid": "36e4e559-af7f-49d4-881b-5ee0e4d392e9"
+          }
+        ],
+        "resourceVersion": "2131",
+        "uid": "e930bf6d-755d-4491-ae8d-2e04fa71fbad"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "DB_HOST",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_HOST",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_PORT",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_PORT",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_NAME",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_NAME",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_USER",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_USER",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "RESULT_STORAGE",
+                "value": "postgresql"
+              },
+              {
+                "name": "APP_PASSWORD_FILE",
+                "value": "/run/secrets/app_password"
+              },
+              {
+                "name": "HOST",
+                "value": "0.0.0.0"
+              },
+              {
+                "name": "PORT",
+                "value": "5000"
+              }
+            ],
+            "image": "cybershield-app:docker-stage2",
+            "imagePullPolicy": "Never",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health/live",
+                "port": 5000,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 10,
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "webapp",
+            "ports": [
+              {
+                "containerPort": 5000,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health/ready",
+                "port": 5000,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 2,
+              "periodSeconds": 2,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/run/secrets",
+                "name": "passwords",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "minikube",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "passwords",
+            "secret": {
+              "defaultMode": 292,
+              "items": [
+                {
+                  "key": "app_password",
+                  "path": "app_password"
+                }
+              ],
+              "secretName": "postgres-secret"
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "64Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:33Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:32Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:50Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:50Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:32Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "64Mi"
+            },
+            "containerID": "containerd://3719f38cc74b30db3eb4433bfc4049c03d5767755dd13eac31124731214a0b14",
+            "image": "docker.io/library/cybershield-app:docker-stage2",
+            "imageID": "sha256:e74b51cd3cc51c26f9f5027d06740c65a05f0b92fa2a19dfe6629d6ad8afaa41",
+            "lastState": {},
+            "name": "webapp",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-15T23:34:33Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/run/secrets",
+                "name": "passwords",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.49.2",
+        "hostIPs": [
+          {
+            "ip": "192.168.49.2"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.0.13",
+        "podIPs": [
+          {
+            "ip": "10.244.0.13"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "requests": {
+            "cpu": "79m",
+            "memory": "64Mi"
+          }
+        },
+        "startTime": "2026-12-15T23:34:32Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-15T23:34:37Z",
+        "generateName": "webapp-deployment-74c4c9d9bd-",
+        "generation": 1,
+        "labels": {
+          "app": "webapp",
+          "pod-template-hash": "74c4c9d9bd"
+        },
+        "name": "webapp-deployment-74c4c9d9bd-rm9j4",
+        "namespace": "cybershield",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "webapp-deployment-74c4c9d9bd",
+            "uid": "36e4e559-af7f-49d4-881b-5ee0e4d392e9"
+          }
+        ],
+        "resourceVersion": "2124",
+        "uid": "44192f6d-ea3f-46fa-ba5a-4bb367ff58f6"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "DB_HOST",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_HOST",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_PORT",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_PORT",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_NAME",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_NAME",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "DB_USER",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "DB_USER",
+                    "name": "postgres-config"
+                  }
+                }
+              },
+              {
+                "name": "RESULT_STORAGE",
+                "value": "postgresql"
+              },
+              {
+                "name": "APP_PASSWORD_FILE",
+                "value": "/run/secrets/app_password"
+              },
+              {
+                "name": "HOST",
+                "value": "0.0.0.0"
+              },
+              {
+                "name": "PORT",
+                "value": "5000"
+              }
+            ],
+            "image": "cybershield-app:docker-stage2",
+            "imagePullPolicy": "Never",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health/live",
+                "port": 5000,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 10,
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "webapp",
+            "ports": [
+              {
+                "containerPort": 5000,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health/ready",
+                "port": 5000,
+                "scheme": "HTTP"
+              },
+              "initialDelaySeconds": 2,
+              "periodSeconds": 2,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/run/secrets",
+                "name": "passwords",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "minikube",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "passwords",
+            "secret": {
+              "defaultMode": 292,
+              "items": [
+                {
+                  "key": "app_password",
+                  "path": "app_password"
+                }
+              ],
+              "secretName": "postgres-secret"
+            }
+          }
+        ]
+      },
+      "status": {
+        "allocatedResources": {
+          "cpu": "100m",
+          "memory": "64Mi"
+        },
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:38Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:37Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:50Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:50Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-15T23:34:37Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "100m",
+              "memory": "64Mi"
+            },
+            "containerID": "containerd://7e331ec639e7d3ff8ba22c1110f49862fc884c92392e3400269571682a091037",
+            "image": "docker.io/library/cybershield-app:docker-stage2",
+            "imageID": "sha256:e74b51cd3cc51c26f9f5027d06740c65a05f0b92fa2a19dfe6629d6ad8afaa41",
+            "lastState": {},
+            "name": "webapp",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-15T23:34:38Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 10001,
+                "supplementalGroups": [
+                  10001
+                ],
+                "uid": 10001
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/run/secrets",
+                "name": "passwords",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.49.2",
+        "hostIPs": [
+          {
+            "ip": "192.168.49.2"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.244.0.14",
+        "podIPs": [
+          {
+            "ip": "10.244.0.14"
+          }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "requests": {
+            "cpu": "79m",
+            "memory": "64Mi"
+          }
+        },
+        "startTime": "2026-12-15T23:34:37Z"
+      }
+    }
+  ],
+  "final_replicas": 2,
+  "resources_text": "NAME                                       READY   STATUS      RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES\npod/cybershield-tests-f5wf2                0/1     Completed   0          5m37s   10.244.0.9    minikube   <none>           <none>\npod/postgres-deployment-7cc54d6ccb-kppw5   1/1     Running     0          13s     10.244.0.15   minikube   <none>           <none>\npod/webapp-deployment-74c4c9d9bd-4tj46     1/1     Running     0          25s     10.244.0.13   minikube   <none>           <none>\npod/webapp-deployment-74c4c9d9bd-rm9j4     1/1     Running     0          20s     10.244.0.14   minikube   <none>           <none>\n\nNAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE     SELECTOR\nservice/postgres-service   ClusterIP   10.102.123.17    <none>        5432/TCP         7m34s   app=postgres\nservice/webapp-service     NodePort    10.111.138.196   <none>        5000:30100/TCP   7m34s   app=webapp\n\nNAME                                  READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                          SELECTOR\ndeployment.apps/postgres-deployment   1/1     1            1           7m34s   postgres     postgres:18.7-bookworm          app=postgres\ndeployment.apps/webapp-deployment     2/2     2            2           7m34s   webapp       cybershield-app:docker-stage2   app=webapp\n\nNAME                                             DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                          SELECTOR\nreplicaset.apps/postgres-deployment-55c6786d56   0         0         0       7m34s   postgres     postgres:18.7-bookworm          app=postgres,pod-template-hash=55c6786d56\nreplicaset.apps/postgres-deployment-7cc54d6ccb   1         1         1       6m34s   postgres     postgres:18.7-bookworm          app=postgres,pod-template-hash=7cc54d6ccb\nreplicaset.apps/webapp-deployment-74c4c9d9bd     2         2         2       6m34s   webapp       cybershield-app:docker-stage2   app=webapp,pod-template-hash=74c4c9d9bd\nreplicaset.apps/webapp-deployment-7df84c4664     0         0         0       7m34s   webapp       cybershield-app:docker-stage2   app=webapp,pod-template-hash=7df84c4664\n\nNAME                          STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                            SELECTOR\njob.batch/cybershield-tests   Complete   1/1           6s         5m37s   tests        cybershield-tests:docker-stage2   batch.kubernetes.io/controller-uid=eb54e5c9-7485-4820-b178-75c7bfe648db\n\nNAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE\npersistentvolumeclaim/postgres-pvc   Bound    pvc-dd2ad0f9-1f75-43e3-a9c4-ac5380d6f6ad   1Gi        RWO            standard       <unset>                 7m35s   Filesystem"
+}

@@ -1,0 +1,6 @@
+{
+  "app_zero_to_two_http_ready_seconds": 3.028,
+  "scope": "Images cached, existing Minikube cluster and PostgreSQL/PVC already ready; includes kubectl scale and readiness checks. Not cluster boot or first image import.",
+  "final_replicas": 2,
+  "rows_unchanged": 9
+}

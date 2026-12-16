@@ -124,3 +124,14 @@ Await Ahmed and the Project Manager's approval before Docker. No Docker,
 Kubernetes, VM/hybrid implementation, push, publication or invitations were done.
 The local portable setup is not evidence of those deployment rubric items.
 
+
+## Kubernetes deployment
+
+This branch adds an Ubuntu-only Kubernetes deployment, independent from the
+unchanged VM :80 and Docker :8080 services. App: http://192.168.18.130:8081/.
+See [deployment instructions](deploy/kubernetes/README.md),
+[Arabic handover](docs/KUBERNETES_HANDOVER_AR.md),
+[Arabic study guide and manual demo](docs/KUBERNETES_STUDY_GUIDE_AR.md), and
+[post-reboot verification](docs/kubernetes-evidence/resume-20261216.json).
+The earlier stage-boundary text describes the historical base application.
+Commit and push still require owner approval.

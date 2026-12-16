@@ -40,3 +40,12 @@ PostgreSQL numbered data files manually or treat them as disposable cache.
 The pre-cleanup full backup and new cleanup test evidence are under
 `.local/postgresql/cleanup-backups/cleanup-20261213-v1/`. That private local folder
 is excluded from Git. The backup includes local secrets and must stay private.
+
+## Kubernetes
+
+- [Study guide and manual demo](KUBERNETES_STUDY_GUIDE_AR.md)
+- [Handover](KUBERNETES_HANDOVER_AR.md)
+- [Deployment instructions](../deploy/kubernetes/README.md)
+- [Original verification](kubernetes-evidence/verification.json)
+- [Post-reboot verification](kubernetes-evidence/resume-20261216.json)
+- [Browser result](kubernetes-evidence/saved-result-5-of-5.jpg)

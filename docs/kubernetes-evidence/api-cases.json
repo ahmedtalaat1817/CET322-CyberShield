@@ -1,0 +1,38 @@
+[
+  {
+    "status": 201,
+    "result": {
+      "created_at": "2026-12-15T23:33:46.006540+00:00",
+      "id": "1fbf37e9-8154-4e76-b57e-97c8e89c74f7",
+      "percentage": 100,
+      "saved": true,
+      "score": 5,
+      "storage": "postgresql",
+      "total": 5
+    }
+  },
+  {
+    "status": 201,
+    "result": {
+      "created_at": "2026-12-15T23:33:46.018764+00:00",
+      "id": "21f787e6-1b38-463f-a770-f275a5e110bb",
+      "percentage": 0,
+      "saved": true,
+      "score": 0,
+      "storage": "postgresql",
+      "total": 5
+    }
+  },
+  {
+    "status": 201,
+    "result": {
+      "created_at": "2026-12-15T23:33:46.028716+00:00",
+      "id": "d44f1b30-0cd2-4ea9-9ad8-73c38c662d81",
+      "percentage": 60,
+      "saved": true,
+      "score": 3,
+      "storage": "postgresql",
+      "total": 5
+    }
+  }
+]

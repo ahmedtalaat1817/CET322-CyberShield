@@ -1,0 +1,15 @@
+IMAGE                                     TAG                  IMAGE ID            SIZE
+docker.io/kindest/kindnetd                v20250512-df8de77b   409467f978b4a       44.4MB
+docker.io/kindest/kindnetd                v20260820-69b56db7   4626fe10df5b9       39.7MB
+docker.io/library/cybershield-app         docker-stage2        e74b51cd3cc51       51.7MB
+docker.io/library/cybershield-tests       docker-stage2        ce4820d1562fd       56MB
+docker.io/library/nginx                   alpine               ad0c3809e9f90       28.8MB
+docker.io/library/postgres                18.7-bookworm        b13c09fd67153       164MB
+gcr.io/k8s-minikube/storage-provisioner   v5                   6e38f40d628db       9.06MB
+registry.k8s.io/coredns/coredns           v1.14.6              520212b8b0fcd       23.8MB
+registry.k8s.io/etcd                      3.7.0-0              270fbeb697171       22.3MB
+registry.k8s.io/kube-apiserver            v1.37.0              bec5f0e1e2eeb       31.2MB
+registry.k8s.io/kube-controller-manager   v1.37.0              364b3c3d9ec19       27.3MB
+registry.k8s.io/kube-proxy                v1.37.0              d6a28daf3e6b0       30.2MB
+registry.k8s.io/kube-scheduler            v1.37.0              1fabf80a1273a       20.8MB
+registry.k8s.io/pause                     3.10.2               4a83b15d3ecfe       321kB

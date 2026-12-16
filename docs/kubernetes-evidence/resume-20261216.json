@@ -1,0 +1,306 @@
+{
+  "timestamp": "2026-12-16T16:38:21+02:00",
+  "persisted_rows_after_host_reboot": 9,
+  "original_pvc_and_pv_retained": true,
+  "self_healing": {
+    "elapsed_seconds": 3.398,
+    "samples": 32,
+    "non_200": 0,
+    "readings": [
+      {
+        "elapsed": 0.01,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.022,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 0.231,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.241,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 0.456,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.47,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 0.681,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.693,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 0.905,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 0.916,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 1.127,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 1.138,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 1.349,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 1.361,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 1.573,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 1.583,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 1.794,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 1.805,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.015,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.027,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.239,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.25,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.466,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.477,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.688,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.698,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 2.908,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 2.92,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 3.132,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 3.143,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 3.355,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 3.368,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      }
+    ]
+  },
+  "scale_four_ready_seconds": 2.784,
+  "four_pods": [
+    "webapp-deployment-74c4c9d9bd-lmvs7",
+    "webapp-deployment-74c4c9d9bd-ndbqq",
+    "webapp-deployment-74c4c9d9bd-sfx9d",
+    "webapp-deployment-74c4c9d9bd-t74f5"
+  ],
+  "four_ready_endpoints": [
+    "10.244.0.4",
+    "10.244.0.6",
+    "10.244.0.7",
+    "10.244.0.8"
+  ],
+  "database_replacement": {
+    "elapsed_seconds": 9.134,
+    "samples": 22,
+    "non_200": 19,
+    "readings": [
+      {
+        "elapsed": 0.001,
+        "url": "http://192.168.49.2:30100",
+        "status": 0
+      },
+      {
+        "elapsed": 0.01,
+        "url": "http://192.168.18.130:8081",
+        "status": 0
+      },
+      {
+        "elapsed": 2.214,
+        "url": "http://192.168.49.2:30100",
+        "status": 0
+      },
+      {
+        "elapsed": 2.218,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 2.422,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 2.426,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 2.631,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 2.634,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 2.839,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 2.842,
+        "url": "http://192.168.18.130:8081",
+        "status": 503
+      },
+      {
+        "elapsed": 3.047,
+        "url": "http://192.168.49.2:30100",
+        "status": 503
+      },
+      {
+        "elapsed": 5.049,
+        "url": "http://192.168.18.130:8081",
+        "status": 0
+      },
+      {
+        "elapsed": 7.252,
+        "url": "http://192.168.49.2:30100",
+        "status": 0
+      },
+      {
+        "elapsed": 7.253,
+        "url": "http://192.168.18.130:8081",
+        "status": 0
+      },
+      {
+        "elapsed": 7.454,
+        "url": "http://192.168.49.2:30100",
+        "status": 0
+      },
+      {
+        "elapsed": 7.457,
+        "url": "http://192.168.18.130:8081",
+        "status": 0
+      },
+      {
+        "elapsed": 7.658,
+        "url": "http://192.168.49.2:30100",
+        "status": 0
+      },
+      {
+        "elapsed": 7.66,
+        "url": "http://192.168.18.130:8081",
+        "status": 0
+      },
+      {
+        "elapsed": 7.86,
+        "url": "http://192.168.49.2:30100",
+        "status": 0
+      },
+      {
+        "elapsed": 8.911,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      },
+      {
+        "elapsed": 9.122,
+        "url": "http://192.168.49.2:30100",
+        "status": 200
+      },
+      {
+        "elapsed": 9.134,
+        "url": "http://192.168.18.130:8081",
+        "status": 200
+      }
+    ]
+  },
+  "rows_after_tests": 9,
+  "final_replicas": 2,
+  "vm_ready": true,
+  "docker_ready": true
+}

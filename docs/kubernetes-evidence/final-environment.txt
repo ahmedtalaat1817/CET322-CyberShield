@@ -1,0 +1,52 @@
+docker-host
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+minikube version: v1.39.0
+commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+Client Version: v1.37.3
+Kustomize Version: v5.8.1
+NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION             CONTAINER-RUNTIME
+minikube   Ready    control-plane   17d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-42-generic (amd64)   containerd://2.3.4
+NAME                                       READY   STATUS      RESTARTS   AGE    IP            NODE       NOMINATED NODE   READINESS GATES
+pod/cybershield-tests-f5wf2                0/1     Completed   0          11m    10.244.0.9    minikube   <none>           <none>
+pod/postgres-deployment-7cc54d6ccb-kppw5   1/1     Running     0          6m3s   10.244.0.15   minikube   <none>           <none>
+pod/webapp-deployment-74c4c9d9bd-7s54z     1/1     Running     0          5m8s   10.244.0.16   minikube   <none>           <none>
+pod/webapp-deployment-74c4c9d9bd-lmvs7     1/1     Running     0          5m8s   10.244.0.17   minikube   <none>           <none>
+
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/postgres-service   ClusterIP   10.102.123.17    <none>        5432/TCP         13m   app=postgres
+service/webapp-service     NodePort    10.111.138.196   <none>        5000:30100/TCP   13m   app=webapp
+
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                          SELECTOR
+deployment.apps/postgres-deployment   1/1     1            1           13m   postgres     postgres:18.7-bookworm          app=postgres
+deployment.apps/webapp-deployment     2/2     2            2           13m   webapp       cybershield-app:docker-stage2   app=webapp
+
+NAME                                             DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                          SELECTOR
+replicaset.apps/postgres-deployment-55c6786d56   0         0         0       13m   postgres     postgres:18.7-bookworm          app=postgres,pod-template-hash=55c6786d56
+replicaset.apps/postgres-deployment-7cc54d6ccb   1         1         1       12m   postgres     postgres:18.7-bookworm          app=postgres,pod-template-hash=7cc54d6ccb
+replicaset.apps/webapp-deployment-74c4c9d9bd     2         2         2       12m   webapp       cybershield-app:docker-stage2   app=webapp,pod-template-hash=74c4c9d9bd
+replicaset.apps/webapp-deployment-7df84c4664     0         0         0       13m   webapp       cybershield-app:docker-stage2   app=webapp,pod-template-hash=7df84c4664
+
+NAME                          STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES                            SELECTOR
+job.batch/cybershield-tests   Complete   1/1           6s         11m   tests        cybershield-tests:docker-stage2   batch.kubernetes.io/controller-uid=eb54e5c9-7485-4820-b178-75c7bfe648db
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/postgres-pvc   Bound    pvc-dd2ad0f9-1f75-43e3-a9c4-ac5380d6f6ad   1Gi        RWO            standard       <unset>                 13m   Filesystem

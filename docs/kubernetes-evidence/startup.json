@@ -1,0 +1,4 @@
+{
+  "first_apply_to_ready_seconds": 73.212,
+  "includes": "namespace, Secret, YAML application, PVC provisioning and Pod initialization; excludes image load and cluster startup"
+}

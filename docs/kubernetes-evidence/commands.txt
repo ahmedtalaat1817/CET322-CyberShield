@@ -1,0 +1,153 @@
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+date --iso-8601=seconds
+hostname
+kubectl --context=minikube get nodes -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get service webapp-service -o json
+kubectl --context=minikube -n cybershield get pvc postgres-pvc -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-9lj4f -- python /app/container_entrypoint.py python -
+kubectl --context=minikube get --raw /api/v1/nodes/minikube/proxy/stats/summary
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield delete pod webapp-deployment-74c4c9d9bd-9lj4f --wait=false
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-8r7r8 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-8r7r8 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield scale deployment webapp-deployment --replicas=4
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get endpointslices -l kubernetes.io/service-name=webapp-service -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-58n4q -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-79tsf -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-8r7r8 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-sjq5k -- python /app/container_entrypoint.py python -
+kubectl --context=minikube get --raw /api/v1/nodes/minikube/proxy/stats/summary
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield scale deployment webapp-deployment --replicas=2
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield delete pod webapp-deployment-74c4c9d9bd-58n4q --wait=false
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-4tj46 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield delete pod webapp-deployment-74c4c9d9bd-sjq5k --wait=false
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-4tj46 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-4tj46 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield delete pod postgres-deployment-7cc54d6ccb-pzn58 --wait=false
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-4tj46 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-4tj46 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield get pvc postgres-pvc -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec -i webapp-deployment-74c4c9d9bd-4tj46 -- python /app/container_entrypoint.py python -
+kubectl --context=minikube -n cybershield get service webapp-service -o json
+/home/a14/CET322-CyberShield/.venv/bin/python -
+docker compose -f /home/a14/CET322-CyberShield-docker/compose.yaml exec -T app python /app/container_entrypoint.py python -
+systemctl show cybershield -p MainPID -p NRestarts -p ActiveState
+kubectl --context=minikube -n kube-system get Deployment coredns -o json
+kubectl --context=minikube -n kube-system get DaemonSet kindnet -o json
+kubectl --context=minikube -n kube-system get DaemonSet kube-proxy -o json
+kubectl --context=minikube -n default get Service kubernetes -o json
+kubectl --context=minikube -n kube-system get Service kube-dns -o json
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield exec webapp-deployment-74c4c9d9bd-4tj46 -- python -c import hashlib;print(hashlib.sha256(open('/app/app.py','rb').read()).hexdigest())
+kubectl --context=minikube -n cybershield exec webapp-deployment-74c4c9d9bd-4tj46 -- python -c import hashlib;print(hashlib.sha256(open('/app/questions.py','rb').read()).hexdigest())
+kubectl --context=minikube -n cybershield exec webapp-deployment-74c4c9d9bd-4tj46 -- python -c import hashlib;print(hashlib.sha256(open('/app/schema.sql','rb').read()).hexdigest())
+kubectl --context=minikube -n cybershield exec webapp-deployment-74c4c9d9bd-4tj46 -- python -c import hashlib;print(hashlib.sha256(open('/app/templates/index.html','rb').read()).hexdigest())
+kubectl --context=minikube -n cybershield exec webapp-deployment-74c4c9d9bd-4tj46 -- python -c import hashlib;print(hashlib.sha256(open('/app/static/app.js','rb').read()).hexdigest())
+kubectl --context=minikube -n cybershield exec webapp-deployment-74c4c9d9bd-4tj46 -- python -c import hashlib;print(hashlib.sha256(open('/app/static/style.css','rb').read()).hexdigest())
+git diff --exit-code HEAD -- app.py questions.py schema.sql static templates tests requirements.txt requirements-dev.txt
+kubectl --context=minikube -n cybershield get pods -l app=postgres -o json
+kubectl --context=minikube -n cybershield exec postgres-deployment-7cc54d6ccb-kppw5 -- du -sk /var/lib/postgresql
+df -h /
+free -m
+docker image inspect cybershield-app:docker-stage2 --format {{.Id}}
+kubectl --context=minikube -n cybershield get pods -l app=webapp -o json
+kubectl --context=minikube -n cybershield get deployment webapp-deployment -o json
+kubectl --context=minikube -n cybershield get all,pvc -o wide

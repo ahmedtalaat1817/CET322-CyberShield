@@ -1,0 +1,25 @@
+NAME                                       READY   STATUS      RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/cybershield-tests-f5wf2                0/1     Completed   0          7m41s   10.244.0.9    minikube   <none>           <none>
+pod/postgres-deployment-7cc54d6ccb-kppw5   1/1     Running     0          2m17s   10.244.0.15   minikube   <none>           <none>
+pod/webapp-deployment-74c4c9d9bd-7s54z     1/1     Running     0          82s     10.244.0.16   minikube   <none>           <none>
+pod/webapp-deployment-74c4c9d9bd-lmvs7     1/1     Running     0          82s     10.244.0.17   minikube   <none>           <none>
+
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+service/postgres-service   ClusterIP   10.102.123.17    <none>        5432/TCP         9m38s   app=postgres
+service/webapp-service     NodePort    10.111.138.196   <none>        5000:30100/TCP   9m38s   app=webapp
+
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                          SELECTOR
+deployment.apps/postgres-deployment   1/1     1            1           9m38s   postgres     postgres:18.7-bookworm          app=postgres
+deployment.apps/webapp-deployment     2/2     2            2           9m38s   webapp       cybershield-app:docker-stage2   app=webapp
+
+NAME                                             DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                          SELECTOR
+replicaset.apps/postgres-deployment-55c6786d56   0         0         0       9m38s   postgres     postgres:18.7-bookworm          app=postgres,pod-template-hash=55c6786d56
+replicaset.apps/postgres-deployment-7cc54d6ccb   1         1         1       8m38s   postgres     postgres:18.7-bookworm          app=postgres,pod-template-hash=7cc54d6ccb
+replicaset.apps/webapp-deployment-74c4c9d9bd     2         2         2       8m38s   webapp       cybershield-app:docker-stage2   app=webapp,pod-template-hash=74c4c9d9bd
+replicaset.apps/webapp-deployment-7df84c4664     0         0         0       9m38s   webapp       cybershield-app:docker-stage2   app=webapp,pod-template-hash=7df84c4664
+
+NAME                          STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                            SELECTOR
+job.batch/cybershield-tests   Complete   1/1           6s         7m41s   tests        cybershield-tests:docker-stage2   batch.kubernetes.io/controller-uid=eb54e5c9-7485-4820-b178-75c7bfe648db
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/postgres-pvc   Bound    pvc-dd2ad0f9-1f75-43e3-a9c4-ac5380d6f6ad   1Gi        RWO            standard       <unset>                 9m39s   Filesystem
