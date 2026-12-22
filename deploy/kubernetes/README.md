@@ -6,8 +6,8 @@ Approved image cybershield-app:docker-stage2 is reused without rebuilding.
 App Deployment has two replicas; PostgreSQL has one replica, ClusterIP Service
 and a 1Gi PVC. App NodePort is 30100. Existing VM :80 and Docker :8080 stay separate.
 
-Read docs/KUBERNETES_STUDY_GUIDE_AR.md for course sources, explanations and the
-manual demo, and docs/KUBERNETES_HANDOVER_AR.md for actual results and limitations.
+Read docs/KUBERNETES_STUDY_GUIDE.md for course sources, explanations and the
+manual demo, and docs/KUBERNETES_HANDOVER.md for actual results and limitations.
 
 ## Resume an existing deployment
 
