@@ -60,7 +60,7 @@ retained but is not needed or used with this restricted account.
 For another machine, obtain the Windows x64 archive from the official EDB binaries
 page, verify its publisher checksum, and extract bin/lib/share into
 `.local/postgresql/runtime/pgsql/` before running setup. The current archive's
-version and SHA-256 are recorded in docs/DATABASE_HANDOVER_AR.md. Runtime assets
+version and SHA-256 are recorded in docs/DATABASE_HANDOVER.md. Runtime assets
 and local credentials are not portable source artifacts and should not be committed.
 
 ## API
@@ -111,7 +111,7 @@ real role permissions, schema, storage, constraints and independent-attempt chec
 
 ## Evidence and stage boundary
 
-See [Arabic database report and teaching notes](docs/DATABASE_HANDOVER_AR.md) and
+See [Database report and teaching notes](docs/DATABASE_HANDOVER.md) and
 `docs/database-evidence/`. Screenshots of SQL output are transparent captures of
 actual psql transcripts, not mock data or a claim of using pgAdmin.
 
@@ -130,6 +130,6 @@ Docker stage described below. Kubernetes and Hybrid remain outside this stage.
 This branch runs the same approved app in Docker at http://192.168.18.130:8080/.
 The existing VM service at http://192.168.18.130/ remains separate.
 See [Docker instructions](deploy/docker/README.md), the
-[Arabic Docker handover](docs/DOCKER_HANDOVER_AR.md) and
+[Docker handover](docs/DOCKER_HANDOVER.md) and
 [final actual evidence](docs/docker-evidence/final/verification.json).
 No Docker-stage commit or push has been performed; approval is required.

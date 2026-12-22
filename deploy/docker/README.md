@@ -110,5 +110,5 @@ No pre-existing containers, images, networks or volumes are removed.
 - [Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)
 - [Compose startup and health checks](https://docs.docker.com/compose/how-tos/startup-order/)
 
-See ../../docs/DOCKER_HANDOVER_AR.md and ../../docs/docker-evidence/final/verification.json
+See ../../docs/DOCKER_HANDOVER.md and ../../docs/docker-evidence/final/verification.json
 for final actual results, limitations and measurements. No commit/push is authorized yet.
