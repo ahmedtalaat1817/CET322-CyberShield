@@ -73,7 +73,7 @@ are **UI evidence only**, never PostgreSQL evidence. Mobile screenshot inspected
 
 ## Remaining work / next action
 
-1. Await Ahmed's approval for a portable PostgreSQL test instance, or a prepared
+1. Await the project owner's approval for a portable PostgreSQL test instance, or a prepared
    dedicated database connection. Keep secrets out of reports and version control.
 2. Initialize schema and run `TEST_DATABASE_URL` integration test. Verify save,
    lookup, app restart, and database restart persistence against the real database.

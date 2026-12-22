@@ -63,7 +63,7 @@ pg_lsclusters
 After recording saved references and row counts, restart only the dedicated
 PostgreSQL cluster shown by pg_lsclusters, then compare records again.
 Do not restart unrelated workloads. Browser/DB persistence tests, screenshots,
-and deployed service metrics are now recorded in docs/VM_HANDOVER_AR.md and
+and deployed service metrics are now recorded in docs/VM_HANDOVER.md and
 docs/vm-evidence/. See those files for actual tested scope and limitations. The test suite inserts synthetic result rows and never
 stores frontend names.
 
@@ -89,7 +89,7 @@ Run the reviewed persistence check once with:
     sudo .venv/bin/python deploy/vm/verify_deployment.py
 
 It preserves existing evidence and refuses blind repeats.
-See ../../docs/VM_HANDOVER_AR.md for measurements and the complete report.
+See ../../docs/VM_HANDOVER.md for measurements and the complete report.
 
 ## Four-copy effort measurement (2026-12-16)
 

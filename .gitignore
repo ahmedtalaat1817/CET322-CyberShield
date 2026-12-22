@@ -22,3 +22,6 @@ pgpass.conf
 *.temp
 *.log
 *.swp
+
+# Private Arabic study notes and original reports
+.local/study-ar/
