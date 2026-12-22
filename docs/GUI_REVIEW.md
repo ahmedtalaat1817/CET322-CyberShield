@@ -77,6 +77,6 @@ are injected into the user's preview. Without PostgreSQL it will show the real
 storage-unavailable message on submission. Full saved-score/persistence testing
 remains blocked on a database and separate user approval; no database was installed.
 
-Await Ahmed's design approval. Docker, Kubernetes, VM/hybrid implementation,
+Await the project owner's design approval. Docker, Kubernetes, VM/hybrid implementation,
 GitHub push, publication, and invitations were not performed. Deployment rubric
 status is unchanged; this GUI update does not establish deployment completion.

@@ -1,0 +1,26 @@
+2.4M	/home/a14/CET322-CyberShield-hybrid
+cybershield-app:docker-stage2 212MB
+    PID   RSS COMMAND
+  44247 15228 python3
+  44248 14084 python3
+DB logical bytes: 8001215
+VM row count: 8
+Latest SQL row: (UUID('7d433cb8-c8be-4ab7-9066-8049fdab8f9b'), 5, 5, datetime.datetime(2026, 12, 22, 7, 41, 2, 612772, tzinfo=zoneinfo.ZoneInfo(key='Africa/Cairo')))
+NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/webapp-deployment-77c979b99c-d98bh   1/1     Running   0          77s   10.244.0.11   minikube   <none>           <none>
+pod/webapp-deployment-77c979b99c-n9nt6   1/1     Running   0          74s   10.244.0.12   minikube   <none>           <none>
+
+NAME                     TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+service/webapp-service   NodePort   10.104.73.78   <none>        5000:30101/TCP   2m31s   app=webapp
+
+NAME                                READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                          SELECTOR
+deployment.apps/webapp-deployment   2/2     2            2           2m31s   webapp       cybershield-app:docker-stage2   app=webapp
+
+NAME                                           DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                          SELECTOR
+replicaset.apps/webapp-deployment-77c979b99c   2         2         2       2m31s   webapp       cybershield-app:docker-stage2   app=webapp,pod-template-hash=77c979b99c
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/postgres-deployment   1/1     1            1           6d6h
+deployment.apps/webapp-deployment     2/2     2            2           6d6h
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-pvc   Bound    pvc-dd2ad0f9-1f75-43e3-a9c4-ac5380d6f6ad   1Gi        RWO            standard       <unset>                 6d6h

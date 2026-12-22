@@ -7,15 +7,15 @@ they are not the current operating status.
 ## Start here
 
 - [Project README and current run commands](../README.md)
-- [Cleanup and organization report (Arabic)](CLEANUP_REPORT_AR.md)
-- [Database integration report and teaching notes (Arabic)](DATABASE_HANDOVER_AR.md)
+- [Cleanup and organization report](CLEANUP_REPORT.md)
+- [Database integration report and teaching notes](DATABASE_HANDOVER.md)
 - [Database provisioning SQL, without secrets](database_setup.sql)
 
 ## Previous stage reports — preserved
 
 - [Initial application handover](HANDOVER.md)
 - [Sequential-question GUI review](GUI_REVIEW.md)
-- [Backend handover (Arabic)](BACKEND_HANDOVER_AR.md)
+- [Backend handover](BACKEND_HANDOVER.md)
 
 ## Genuine database evidence — preserved
 
@@ -40,3 +40,8 @@ PostgreSQL numbered data files manually or treat them as disposable cache.
 The pre-cleanup full backup and new cleanup test evidence are under
 `.local/postgresql/cleanup-backups/cleanup-20261213-v1/`. That private local folder
 is excluded from Git. The backup includes local secrets and must stay private.
+
+## Hybrid and final demo
+- [Master handover](MASTER_HANDOVER.md)
+- [Demo guide](DEMO_GUIDE.md)
+- [Hybrid evidence](hybrid-evidence/verification.json)

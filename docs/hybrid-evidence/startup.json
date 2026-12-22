@@ -1,0 +1,4 @@
+{
+  "apply_to_ready_seconds": 3.484,
+  "scope": "cached image, pre-existing cluster, DB and relays ready"
+}

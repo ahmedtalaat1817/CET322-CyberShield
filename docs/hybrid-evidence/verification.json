@@ -1,0 +1,141 @@
+{
+  "before_count": 6,
+  "saved_result": {
+    "created_at": "2026-12-22T07:39:42.447613+02:00",
+    "id": "a0ca7e33-589a-44ad-9370-26511e7a7b00",
+    "percentage": 100,
+    "saved": true,
+    "score": 5,
+    "storage": "postgresql",
+    "total": 5
+  },
+  "after_count": 7,
+  "db_server": "127.0.0.1",
+  "self_heal": {
+    "seconds": 3.64,
+    "deleted": "webapp-deployment-77c979b99c-m72sg",
+    "replacement": [
+      "webapp-deployment-77c979b99c-n87jf",
+      "webapp-deployment-77c979b99c-vqcth"
+    ],
+    "http": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "idle_two_pod_working_set_bytes": {
+    "webapp-deployment-77c979b99c-n87jf": 54358016,
+    "webapp-deployment-77c979b99c-vqcth": 34955264
+  },
+  "scale_seconds": 3.678,
+  "four_pods": [
+    "webapp-deployment-77c979b99c-5k7vt",
+    "webapp-deployment-77c979b99c-n87jf",
+    "webapp-deployment-77c979b99c-qhjlp",
+    "webapp-deployment-77c979b99c-vqcth"
+  ],
+  "four_read_same_db": true,
+  "four_endpoints": [
+    {
+      "addresses": [
+        "10.244.0.6"
+      ],
+      "conditions": {
+        "ready": true,
+        "serving": true,
+        "terminating": false
+      },
+      "nodeName": "minikube",
+      "targetRef": {
+        "kind": "Pod",
+        "name": "webapp-deployment-77c979b99c-n87jf",
+        "namespace": "cybershield-hybrid",
+        "uid": "b4c25b1b-92a3-4aae-afbf-740718b44a2f"
+      }
+    },
+    {
+      "addresses": [
+        "10.244.0.8"
+      ],
+      "conditions": {
+        "ready": true,
+        "serving": true,
+        "terminating": false
+      },
+      "nodeName": "minikube",
+      "targetRef": {
+        "kind": "Pod",
+        "name": "webapp-deployment-77c979b99c-vqcth",
+        "namespace": "cybershield-hybrid",
+        "uid": "68972347-6d67-44c7-ba0f-eca15baa2c13"
+      }
+    },
+    {
+      "addresses": [
+        "10.244.0.9"
+      ],
+      "conditions": {
+        "ready": true,
+        "serving": true,
+        "terminating": false
+      },
+      "nodeName": "minikube",
+      "targetRef": {
+        "kind": "Pod",
+        "name": "webapp-deployment-77c979b99c-5k7vt",
+        "namespace": "cybershield-hybrid",
+        "uid": "07d38a3e-d1b6-4d2c-b546-2d9ea7c35987"
+      }
+    },
+    {
+      "addresses": [
+        "10.244.0.10"
+      ],
+      "conditions": {
+        "ready": true,
+        "serving": true,
+        "terminating": false
+      },
+      "nodeName": "minikube",
+      "targetRef": {
+        "kind": "Pod",
+        "name": "webapp-deployment-77c979b99c-qhjlp",
+        "namespace": "cybershield-hybrid",
+        "uid": "5b02cbbd-66c9-4402-a77e-63d69fedb84f"
+      }
+    }
+  ],
+  "all_rows_preserved": true,
+  "vm_http": 200,
+  "docker_http": 200,
+  "kubernetes_http": 200,
+  "hybrid_http": 200,
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        30G   20G  8.2G  71% /\n",
+  "host_memory": "               total        used        free      shared  buff/cache   available\nMem:            7889        2506        1922          98        3821        5382\nSwap:           3866           0        3866\n",
+  "resources": "NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES\npod/webapp-deployment-77c979b99c-d98bh   1/1     Running   0          8s    10.244.0.11   minikube   <none>           <none>\npod/webapp-deployment-77c979b99c-n9nt6   1/1     Running   0          5s    10.244.0.12   minikube   <none>           <none>\n\nNAME                     TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR\nservice/webapp-service   NodePort   10.104.73.78   <none>        5000:30101/TCP   82s   app=webapp\n\nNAME                                READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                          SELECTOR\ndeployment.apps/webapp-deployment   2/2     2            2           82s   webapp       cybershield-app:docker-stage2   app=webapp\n\nNAME                                           DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                          SELECTOR\nreplicaset.apps/webapp-deployment-77c979b99c   2         2         2       82s   webapp       cybershield-app:docker-stage2   app=webapp,pod-template-hash=77c979b99c",
+  "app_image_status": [
+    [
+      "webapp-deployment-77c979b99c-d98bh",
+      "sha256:e74b51cd3cc51c26f9f5027d06740c65a05f0b92fa2a19dfe6629d6ad8afaa41"
+    ],
+    [
+      "webapp-deployment-77c979b99c-n9nt6",
+      "sha256:e74b51cd3cc51c26f9f5027d06740c65a05f0b92fa2a19dfe6629d6ad8afaa41"
+    ]
+  ],
+  "matches_original_vm_sql": true
+}

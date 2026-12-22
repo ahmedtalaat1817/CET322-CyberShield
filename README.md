@@ -60,7 +60,7 @@ retained but is not needed or used with this restricted account.
 For another machine, obtain the Windows x64 archive from the official EDB binaries
 page, verify its publisher checksum, and extract bin/lib/share into
 `.local/postgresql/runtime/pgsql/` before running setup. The current archive's
-version and SHA-256 are recorded in docs/DATABASE_HANDOVER_AR.md. Runtime assets
+version and SHA-256 are recorded in docs/DATABASE_HANDOVER.md. Runtime assets
 and local credentials are not portable source artifacts and should not be committed.
 
 ## API
@@ -111,7 +111,7 @@ real role permissions, schema, storage, constraints and independent-attempt chec
 
 ## Evidence and stage boundary
 
-See [Arabic database report and teaching notes](docs/DATABASE_HANDOVER_AR.md) and
+See [Database report and teaching notes](docs/DATABASE_HANDOVER.md) and
 `docs/database-evidence/`. Screenshots of SQL output are transparent captures of
 actual psql transcripts, not mock data or a claim of using pgAdmin.
 
@@ -120,7 +120,10 @@ test. The same 12 rows survived both Flask and PostgreSQL restarts unchanged;
 7 browser-created attempts matched direct SELECT and API retrieval. A final test
 rerun added 5 more valid synthetic rows (17 total at handover).
 
-Await Ahmed and the Project Manager's approval before Docker. No Docker,
+Await the project owner and project manager's approval before Docker. No Docker,
 Kubernetes, VM/hybrid implementation, push, publication or invitations were done.
 The local portable setup is not evidence of those deployment rubric items.
 
+
+## Hybrid deployment
+See [setup](deploy/hybrid/README.md), [DEMO guide](docs/DEMO_GUIDE.md), [Master handover](docs/MASTER_HANDOVER.md), and [actual evidence](docs/hybrid-evidence/verification.json).
