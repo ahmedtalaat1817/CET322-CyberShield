@@ -1,34 +1,83 @@
-# CyberShield · Security Awareness Quiz
+# CyberShield | One Service, Four Ways
 
-**CET322 Cloud Computing · One Service, Four Ways**
+**A security awareness quiz deployed across four infrastructure models.**
 
-CyberShield grades five questions in Flask and can save anonymous attempts in PostgreSQL. The browser submits answers, and the server calculates the score. The current milestone covers local development and database persistence.
+CET322 — Introduction to Cloud Computing · SUTech · Cybersecurity track
 
-[Run locally](#first-run-without-a-database) · [API](#api) · [Database evidence](docs/database-evidence) · [Database handover](docs/DATABASE_HANDOVER.md) · [Documentation index](docs/INDEX.md)
+CyberShield is a compact full-stack application that presents a five-question security awareness quiz, grades answers on a Python Flask server, and stores anonymous scores in PostgreSQL. The same application and database schema are used throughout the project. The academic focus is deployment, persistence, scaling, recovery and measured trade-offs rather than application feature count.
 
-![Quiz result saved by CyberShield](docs/database-evidence/gui-saved-result.png)
+![CyberShield quiz result](docs/database-evidence/gui-saved-result.png)
 
-## Request flow
+## Deployment portfolio
+
+All four models were implemented and demonstrated in an Ubuntu VM on VMware. The addresses below are **private lab endpoints**, not public hosting links.
+
+| Model | Architecture | Lab port | Documentation and evidence |
+|---|---|---:|---|
+| **1. Virtual machine** | Nginx → Flask/Waitress → native PostgreSQL | 80 | [Branch](https://github.com/ahmedtalaat1817/CET322-CyberShield/tree/vm) · [Setup](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/vm/deploy/vm/README.md) · [Evidence](https://github.com/ahmedtalaat1817/CET322-CyberShield/tree/vm/docs/vm-evidence) |
+| **2. Docker** | App and PostgreSQL containers, Docker network, named volume | 8080 | [Branch](https://github.com/ahmedtalaat1817/CET322-CyberShield/tree/docker) · [Setup](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/docker/deploy/docker/README.md) · [Evidence](https://github.com/ahmedtalaat1817/CET322-CyberShield/tree/docker/docs/docker-evidence) |
+| **3. Kubernetes** | Minikube Deployment with two replicas, Service and PostgreSQL PVC | 8081 | [Branch](https://github.com/ahmedtalaat1817/CET322-CyberShield/tree/kubernetes) · [Setup](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/kubernetes/deploy/kubernetes/README.md) · [Evidence](https://github.com/ahmedtalaat1817/CET322-CyberShield/tree/kubernetes/docs/kubernetes-evidence) |
+| **4. Hybrid** | Kubernetes app replicas reuse the Docker image and connect to PostgreSQL on the VM | 8082 | [Branch](https://github.com/ahmedtalaat1817/CET322-CyberShield/tree/hybrid) · [Setup](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/hybrid/deploy/hybrid/README.md) · [Evidence](https://github.com/ahmedtalaat1817/CET322-CyberShield/tree/hybrid/docs/hybrid-evidence) |
+
+## System architecture
 
 ```mermaid
-sequenceDiagram
-    participant UI as Quiz browser
-    participant API as Flask
-    participant DB as PostgreSQL
-    UI->>API: GET /api/questions
-    API-->>UI: Five questions without answer keys
-    UI->>API: POST /api/results
-    API->>API: Validate answers and calculate score
-    alt Storage enabled and working
-        API->>DB: Insert anonymous result
-        DB-->>API: Commit succeeds
-        API-->>UI: 201 with score, ID and saved=true
-    else Storage disabled or unavailable
-        API-->>UI: 200 with score and saved=false
+flowchart LR
+  Browser["Browser"]
+  subgraph Ubuntu["Ubuntu VM on VMware"]
+    N["Nginx :80"] --> A["Flask / Waitress"]
+    A --> VDB[("Native PostgreSQL")]
+    DA["Docker app :8080"] --> DDB[("PostgreSQL + volume")]
+    subgraph K["Minikube"]
+      KA["Kubernetes app replicas"] --> KDB[("PostgreSQL + PVC")]
+      HA["Hybrid app replicas"]
     end
+    HA --> R["Restricted bridge relay"]
+    R --> VDB
+  end
+  Browser --> N
+  Browser --> DA
+  Browser -->|"8081 via relay and Service"| KA
+  Browser -->|"8082 via relay and Service"| HA
 ```
 
-The [browser](static/app.js), [Flask routes](app.py), [grading logic](questions.py) and [database schema](schema.sql) are separate parts of the same application. For the current classroom question set, the correct option is A for every question.
+The hybrid model deliberately keeps the existing VM database, rather than deploying a new database inside its namespace. The local relay restricts access at the Minikube node level. Neither the database nor the quiz is exposed publicly.
+
+## Verified results
+
+- VM, Docker and Kubernetes: 50 application tests passed in each stage, including PostgreSQL integration checks.
+- Native VM persistence, Docker named-volume persistence and Kubernetes PVC persistence were tested.
+- Hybrid: two application replicas scaled to four in 3.678 s; application Pod replacement took 3.640 s, with zero unsuccessful responses among 19 HTTP samples during the replacement test.
+- All four endpoints were reported ready at final technical handover on December 22, 2026.
+
+These are observed local-lab results, not production availability guarantees. Startup definitions, memory scopes, storage accounting and scaling baselines differ across deployment models. See the [four-way measurement table and its limitations](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/hybrid/docs/MASTER_HANDOVER.md) and [live demonstration guide](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/hybrid/docs/DEMO_GUIDE.md).
+
+### Screenshots from the actual deployments
+
+[VM saved result](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/vm/docs/vm-evidence/saved-result-5-of-5.jpg) · [Docker saved result](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/docker/docs/docker-evidence/saved-result-5-of-5.jpg) · [Kubernetes saved result](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/kubernetes/docs/kubernetes-evidence/saved-result-5-of-5.jpg) · [Hybrid saved result](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/hybrid/docs/hybrid-evidence/saved-result.jpg)
+
+## Technology and design
+
+**Application:** HTML, CSS, JavaScript, Python, Flask, Waitress, PostgreSQL and Psycopg.  
+**Infrastructure:** Ubuntu, VMware, Nginx, Docker, Docker Compose, Minikube and Kubernetes.  
+**Verification:** pytest, actual HTTP/API and SQL checks, browser tests and recorded persistence/recovery observations.
+
+Answers are validated and graded on the server. PostgreSQL receives anonymous scores, not student names. The app uses parameterized SQL, narrowly scoped database privileges and runtime credentials kept out of Git. This is an educational demo with a fixed question set and a browser-side timer, not an authentication system or a production exam platform.
+
+## Repository navigation
+
+- `main` holds the shared application baseline.
+- `vm`, `docker`, `kubernetes` and `hybrid` hold the individual deployment instructions, configuration, handovers and evidence.
+- [Application documentation](docs/INDEX.md) · [Database handover](docs/DATABASE_HANDOVER.md) · [API implementation](app.py) · [Schema](schema.sql)
+
+Dated handovers document the state at the time of each measurement. An earlier note about an incomplete or unpublished stage is historical, not the current project status.
+
+## Local development (optional)
+
+The following historical Windows-local setup is useful for reproducing the shared baseline. For the four assessed Ubuntu deployments, follow the branch-specific instructions above.
+
+<details>
+<summary>Expand original local development, database, API and testing instructions</summary>
 
 ## First run without a database
 
@@ -171,4 +220,4 @@ rerun added 5 more valid synthetic rows (17 total at handover).
 | [After PostgreSQL restart](docs/database-evidence/after-postgres-restart.png) | Results retained across the database restart |
 | [Final SQL capture](docs/database-evidence/final-select.png) | Final query output at handover |
 
-Docker, Kubernetes and VM or hybrid deployment are separate course milestones. See the vm, docker, kubernetes and hybrid branches for the subsequent deployment milestones. The evidence above covers the local Flask and PostgreSQL setup only.
+</details>
