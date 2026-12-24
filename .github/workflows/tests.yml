@@ -1,0 +1,64 @@
+name: Python tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: cybershield
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-admin
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cybershield"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Provision isolated PostgreSQL test role
+        env:
+          CI_ADMIN_DATABASE_URL: postgresql://postgres:ci-only-admin@127.0.0.1:5432/cybershield
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import psycopg
+
+          # Disposable GitHub Actions service, not the original lab database.
+          with psycopg.connect(os.environ["CI_ADMIN_DATABASE_URL"]) as conn:
+              conn.execute("CREATE ROLE cybershield_app LOGIN PASSWORD 'ci-only-app' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT")
+              conn.execute("REVOKE ALL ON DATABASE cybershield FROM PUBLIC")
+              conn.execute("GRANT CONNECT ON DATABASE cybershield TO cybershield_app")
+              conn.execute("REVOKE ALL ON SCHEMA public FROM PUBLIC")
+              conn.execute(Path("schema.sql").read_text(encoding="utf-8"))
+              conn.execute("GRANT USAGE ON SCHEMA public TO cybershield_app")
+              conn.execute("GRANT SELECT, INSERT ON TABLE public.quiz_results TO cybershield_app")
+          PY
+      - name: Run Flask and PostgreSQL tests
+        env:
+          RUN_POSTGRES_TESTS: '1'
+          TEST_DATABASE_URL: postgresql://cybershield_app:ci-only-app@127.0.0.1:5432/cybershield
+        run: python -m pytest tests/ -q -rs

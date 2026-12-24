@@ -1,10 +1,21 @@
 # CyberShield | One Service, Four Ways
 
+[![Python tests](https://github.com/ahmedtalaat1817/CET322-CyberShield/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ahmedtalaat1817/CET322-CyberShield/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB)
+![Flask](https://img.shields.io/badge/Flask-Backend-000000)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1)
+![Docker](https://img.shields.io/badge/Docker-Containers-2496ED)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5)
+
 **A security awareness quiz deployed across four infrastructure models.**
 
 CET322 — Introduction to Cloud Computing · SUTech · Cybersecurity track
 
 CyberShield is a compact full-stack application that presents a five-question security awareness quiz, grades answers on a Python Flask server, and stores anonymous scores in PostgreSQL. The same application and database schema are used throughout the project. The academic focus is deployment, persistence, scaling, recovery and measured trade-offs rather than application feature count.
+
+**Highlights:** 4 deployment models · 50 tests in the full suite · persistent anonymous results · measured scaling and recovery.
+
+[Deployment portfolio](#deployment-portfolio) · [Performance comparison](#performance-comparison) · [My contribution](#my-contribution) · [Run locally](#local-development-optional)
 
 ![CyberShield quiz result](docs/database-evidence/gui-saved-result.png)
 
@@ -52,6 +63,20 @@ The hybrid model deliberately keeps the existing VM database, rather than deploy
 
 These are observed local-lab results, not production availability guarantees. Startup definitions, memory scopes, storage accounting and scaling baselines differ across deployment models. See the [four-way measurement table and its limitations](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/hybrid/docs/MASTER_HANDOVER.md) and [live demonstration guide](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/hybrid/docs/DEMO_GUIDE.md).
 
+## Performance comparison
+
+Recorded observations from the December 22, 2026 lab handover, using the same service on four infrastructure models.
+
+| Metric | VM | Docker | Kubernetes | Hybrid |
+|---|---|---|---|---|
+| App startup | 0.233 s | 3.984 s | 3.028 s | 3.484 s |
+| App idle memory | 29.48 MiB (systemd) | 32.81 MiB (Docker stats) | 32.85 + 33.41 MiB (two Pods) | 51.84 + 33.34 MiB (two Pods) |
+| Scaling observation | 0.739 s (four additional copies) | 2.152 s (four additional copies) | 3.093 s (four total replicas) | 3.678 s (four total replicas) |
+| Failure observation | Nginx 502 | Connection unavailable | 3.160 s recovery; 0/30 failed HTTP samples | 3.640 s recovery; 0/19 failed HTTP samples |
+| Persistent storage | Native PostgreSQL cluster | Named Docker volume | PostgreSQL PVC | Reused VM PostgreSQL |
+
+**Measurement limitations:** startup conditions, memory measurement scopes and scaling baselines were different. These are individual laboratory observations, not a standardized performance benchmark or a production SLA. The zero-failure samples are limited observations during the recorded replacement tests. See the [complete evidence and disk measurements](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/hybrid/docs/MASTER_HANDOVER.md).
+
 ### Screenshots from the actual deployments
 
 [VM saved result](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/vm/docs/vm-evidence/saved-result-5-of-5.jpg) · [Docker saved result](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/docker/docs/docker-evidence/saved-result-5-of-5.jpg) · [Kubernetes saved result](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/kubernetes/docs/kubernetes-evidence/saved-result-5-of-5.jpg) · [Hybrid saved result](https://github.com/ahmedtalaat1817/CET322-CyberShield/blob/hybrid/docs/hybrid-evidence/saved-result.jpg)
@@ -64,6 +89,20 @@ These are observed local-lab results, not production availability guarantees. St
 
 Answers are validated and graded on the server. PostgreSQL receives anonymous scores, not student names. The app uses parameterized SQL, narrowly scoped database privileges and runtime credentials kept out of Git. This is an educational demo with a fixed question set and a browser-side timer, not an authentication system or a production exam platform.
 
+## My contribution
+
+**Ahmed Ehab Talaat — Team Leader**
+
+- Coordinated project planning, team responsibilities and checkpoint preparation.
+- Contributed to application architecture and integration decisions, including the Flask service, PostgreSQL persistence and the four deployment models.
+- Coordinated technical verification, evidence collection and the project handover.
+
+CyberShield is a collaborative university project. The implementation and deployment results are a team achievement, not an individual claim of sole authorship.
+
+## Continuous integration
+
+The [Python tests workflow](https://github.com/ahmedtalaat1817/CET322-CyberShield/actions/workflows/tests.yml) runs on pushes to and pull requests targeting `main`. It installs the pinned dependencies and provisions a disposable PostgreSQL 17 database with a restricted application role, exercising both the application and database integration tests. CI credentials are test-only and have no connection to the original lab deployment. The four infrastructure deployments are documented separately and are not redeployed by this workflow.
+
 ## Repository navigation
 
 - `main` holds the shared application baseline.
@@ -73,6 +112,18 @@ Answers are validated and graded on the server. PostgreSQL receives anonymous sc
 Dated handovers document the state at the time of each measurement. An earlier note about an incomplete or unpublished stage is historical, not the current project status.
 
 ## Local development (optional)
+
+**Quick start on Linux/macOS (grading-only mode):**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python app.py
+```
+
+Open http://127.0.0.1:5000/. Without a configured database, grading runs without saving results and seven database integration tests are skipped.
 
 The following historical Windows-local setup is useful for reproducing the shared baseline. For the four assessed Ubuntu deployments, follow the branch-specific instructions above.
 
